@@ -1,0 +1,22 @@
+info:
+  name: post
+  type: http
+  seq: 10
+
+http:
+  method: POST
+  url: "{{url-module}}module-service/api/permission"
+  body:
+    type: json
+    data: |-
+      {
+        "key": "testtt",
+        "description": "Permission to test2 users"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

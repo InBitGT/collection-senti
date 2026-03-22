@@ -1,0 +1,27 @@
+info:
+  name: put
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: http://localhost:8084/api/roles/:ID
+  params:
+    - name: ID
+      value: "3"
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "name": "AdminTest789",
+        "description": "Administrator role with full access",
+        "status": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

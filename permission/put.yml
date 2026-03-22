@@ -1,0 +1,27 @@
+info:
+  name: put
+  type: http
+  seq: 11
+
+http:
+  method: PUT
+  url: "{{url-module}}module-service/api/permission/:ID"
+  params:
+    - name: ID
+      value: "5"
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "key": "users:testt",
+        "description": "Permission to testt users",
+        "status": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

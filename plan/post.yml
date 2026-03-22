@@ -1,0 +1,23 @@
+info:
+  name: post
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{url-payment}}plan"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Plan Light test",
+        "price": "99.99",
+        "description": "Acceso completo a todas las funcionalidades"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

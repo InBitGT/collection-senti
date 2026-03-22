@@ -1,0 +1,23 @@
+info:
+  name: post
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{urlLocal-user}}user-service/api/roles"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "AdminTest",
+        "description": "Administrator role with full access",
+        "status": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

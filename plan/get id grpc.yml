@@ -1,0 +1,15 @@
+info:
+  name: get id grpc
+  type: grpc
+  seq: 6
+
+grpc:
+  url: localhost:50056
+  method: /plan.PlanService/GetPlan
+  methodType: unary
+  protoFilePath: ../Backend/proto-definitions/payment/plan/plan.proto
+  message: |-
+    {
+      "id":3
+    }
+  auth: inherit

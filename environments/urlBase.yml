@@ -1,0 +1,12 @@
+name: urlBase
+variables:
+  - name: urlLocal-user
+    value: http://localhost:8084/
+  - name: urlDev
+    value: ""
+  - name: url-module
+    value: http://localhost:8085/
+  - name: local
+    value: "http://localhost:"
+  - name: url-payment
+    value: http://localhost:8086/payment-service/api/

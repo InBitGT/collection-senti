@@ -1,0 +1,32 @@
+opencollection: 1.0.0
+
+info:
+  name: senti
+config:
+  protobuf:
+    protoFiles:
+      - type: file
+        path: ../Backend/module-service/proto/module/permission/permission.proto
+      - type: file
+        path: ../Backend/proto-definitions/payment/plan/plan.proto
+      - type: file
+        path: ../Backend/proto-definitions/payment/suscription/suscription.proto
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git
+    presets:
+      request:
+        type: http
