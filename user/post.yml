@@ -11,21 +11,20 @@ http:
     data: |-
       {
           "tenant": {
-              "code": "Senti18",
-              "name": "Senti18 Name",
+              "code": "{{$randomCompanySuffix}}",
+              "name": "{{$randomCompanyName}}",
               "picture": "https://picture.com/picture.png",
               "nit": "123456789",
               "phone": "+1234567890",
               "email": "senti8@email.com"
           },
           "user": {
-              "username": "gera18",
-              "email": "gera18@email.com",
+              "username": "{{$randomUserName}}",
+              "email": "{{$randomEmail}}",
               "password": "password123",
               "phone": "+1234567890",
               "first_name": "gera",
-              "last_name": "Test",
-              "role_id": 1
+              "last_name": "Test"
           },
           "address": {
               "line1": "123 Main St",

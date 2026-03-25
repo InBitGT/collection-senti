@@ -11,6 +11,8 @@ config:
         path: ../Backend/proto-definitions/payment/plan/plan.proto
       - type: file
         path: ../Backend/proto-definitions/payment/suscription/suscription.proto
+      - type: file
+        path: ../../../Inbit/Senti/BE/proto-definitions/payment/plan/plan.proto
   proxy:
     inherit: true
     config:
