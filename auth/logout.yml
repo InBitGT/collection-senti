@@ -1,0 +1,21 @@
+info:
+  name: logout
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{url-auth}}auth-service/api/auth/logout"
+  body:
+    type: json
+    data: |-
+      {
+        "user_id": 10
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

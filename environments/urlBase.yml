@@ -10,3 +10,7 @@ variables:
     value: "http://localhost:"
   - name: url-payment
     value: http://localhost:8086/payment-service/api/
+  - name: url-auth
+    value: http://localhost:8083/
+  - name: url-nginx
+    value: https://dev.inbit.space/

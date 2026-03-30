@@ -1,0 +1,22 @@
+info:
+  name: get
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{urlLocal-user}}user-service/api/user/:ID"
+  params:
+    - name: ID
+      value: "4"
+      type: path
+  body:
+    type: json
+    data: ""
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
