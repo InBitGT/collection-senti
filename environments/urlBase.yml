@@ -3,9 +3,9 @@ variables:
   - name: urlLocal-user
     value: http://localhost:8084/
   - name: urlDev
-    value: ""
+    value: https://dev.inbit.space/
   - name: url-module
-    value: http://localhost:8085/
+    value: http://localhost:8085/module-service/api/
   - name: local
     value: "http://localhost:"
   - name: url-payment

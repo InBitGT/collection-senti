@@ -1,0 +1,18 @@
+info:
+  name: post dev
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{urlDev}}module-service/api/module"
+  body:
+    type: json
+    data: ""
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
