@@ -1,0 +1,22 @@
+info:
+  name: refresh
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{url-auth}}auth-service/api/auth/refresh"
+  body:
+    type: json
+    data: |-
+      {
+        "user_id": 10,
+        "refresh_token": "2592841505f74e4439a599ae79b36f721b34fdedcd9e38d697faee727af0d260"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
