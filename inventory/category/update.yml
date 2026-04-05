@@ -1,0 +1,23 @@
+info:
+  name: update
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{url-inventory}}inventory-service/api/category/1"
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 1,
+        "name": "Bebidas",
+        "description": "Bebidas frias y calientes"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,22 @@
+info:
+  name: getbytenantmovementtype
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: "{{url-nginx}}inventory-service/api/inventory-movement?tenant_id=1&movement_type=entry"
+  params:
+    - name: tenant_id
+      value: "1"
+      type: query
+    - name: movement_type
+      value: entry
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

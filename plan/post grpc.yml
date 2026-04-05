@@ -5,8 +5,9 @@ info:
 
 grpc:
   url: localhost:50056
-  method: ""
-  protoFilePath: ../Backend/proto-definitions/payment/plan/plan.proto
+  method: /plan.PlanService/GetPlan
+  methodType: unary
+  protoFilePath: ../../../Inbit/Senti/BE/proto-definitions/payment/plan/plan.proto
   message: |-
     {
       "name": "Plan Premium GRPC",

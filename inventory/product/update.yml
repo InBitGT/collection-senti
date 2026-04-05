@@ -1,0 +1,33 @@
+info:
+  name: update
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{url-inventory}}inventory-service/api/product/4"
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 1,
+        "category_id": 1,
+        "name": "Pan Dulce",
+        "description": "Pan dulce recién horneado de",
+        "sku": "PAN-DC-001",
+        "barcode": "750100000001",
+        "brand": "Panadería Senti",
+        "type": "finished_product",
+        "unit_of_measure": "unit",
+        "average_cost": 1.5,
+        "requires_batch": false,
+        "availability_status": "available",
+        "picture": null
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

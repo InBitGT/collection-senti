@@ -1,11 +1,14 @@
 info:
   name: post
   type: http
-  seq: 3
+  seq: 2
 
 http:
   method: POST
-  url: "{{urlLocal-user}}user-service/api/roles"
+  url: "{{url-nginx}}user-service/api/roles"
+  headers:
+    - name: Authorization
+      value: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEwLCJ0ZW5hbnRfaWQiOjE1LCJlbWFpbCI6ImdlcmFAZW1haWwuY29tIiwidXNlcm5hbWUiOiJnZXJhIiwicm9sZV9pZCI6MSwicm9sZV9uYW1lIjoiQWRtaW4iLCJleHAiOjE3NzQ5ODIzMDcsImlhdCI6MTc3NDk4MTQwN30.RJXMEjozZ6paPbs5UomlwN1_6JSzTradD1C4OKoGlbU
   body:
     type: json
     data: |-

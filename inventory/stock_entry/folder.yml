@@ -1,0 +1,7 @@
+info:
+  name: stock_entry
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit

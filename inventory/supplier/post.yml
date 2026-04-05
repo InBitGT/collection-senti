@@ -1,0 +1,28 @@
+info:
+  name: post
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/supplier"
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 1,
+        "name": "Distribuidora La Central 140",
+        "description": "Proveedor principal de panadería",
+        "address_id": 140,
+        "nit": "1234567-8",
+        "phone": "55554444",
+        "email": "proveedor@test.com",
+        "contact_name": "Juan Pérez"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

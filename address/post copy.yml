@@ -1,0 +1,29 @@
+info:
+  name: post copy
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{url-nginx}}user-service/api/address"
+  headers:
+    - name: Authorization
+      value: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEwLCJ0ZW5hbnRfaWQiOjE1LCJlbWFpbCI6ImdlcmFAZW1haWwuY29tIiwidXNlcm5hbWUiOiJnZXJhIiwicm9sZV9pZCI6MSwicm9sZV9uYW1lIjoiQWRtaW4iLCJleHAiOjE3NzQ5ODM1MDEsImlhdCI6MTc3NDk4MjYwMX0.5kjNxzgM16oDiGJtkH4nKw2GNSQxdFGqXAEaX3KadHc
+  body:
+    type: json
+    data: |-
+      {
+        "line1": "Test",
+        "line2": "Test 2",
+        "city": "US",
+        "state":"LA",
+        "country":"Angeles California",
+        "postal_code":"10001"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

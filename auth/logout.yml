@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: "{{url-auth}}auth-service/api/auth/logout"
+  url: "{{url-nginx}}auth-service/api/auth/logout"
   body:
     type: json
     data: |-

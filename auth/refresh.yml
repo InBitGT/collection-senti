@@ -5,13 +5,13 @@ info:
 
 http:
   method: POST
-  url: "{{url-auth}}auth-service/api/auth/refresh"
+  url: "{{url-nginx}}auth-service/api/auth/refresh"
   body:
     type: json
     data: |-
       {
         "user_id": 10,
-        "refresh_token": "2592841505f74e4439a599ae79b36f721b34fdedcd9e38d697faee727af0d260"
+        "refresh_token": "4d2ddb68e2b5046df295f5a9dd1da47f6de5b62eda10fc9e2f05e94fbf7a1612"
       }
   auth: inherit
 
