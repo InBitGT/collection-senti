@@ -5,15 +5,23 @@ info:
 
 http:
   method: GET
-  url: "{{urlLocal-user}}user-service/api/user/:ID"
+  url: "{{url-nginx}}user-service/api/user/:ID"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
   params:
     - name: ID
-      value: "4"
+      value: "10"
       type: path
   body:
     type: json
     data: ""
   auth: inherit
+
+runtime:
+  variables:
+    - name: token
+      value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEwLCJ0ZW5hbnRfaWQiOjE1LCJlbWFpbCI6ImdlcmFAZW1haWwuY29tIiwidXNlcm5hbWUiOiJnZXJhIiwicm9sZV9pZCI6MSwicm9sZV9uYW1lIjoiQWRtaW4iLCJleHAiOjE3NzUyODI2ODAsImlhdCI6MTc3NTI4MTc4MH0.GtWWMuFAozsOpWpsUTtrWYQx4U3pweFbVCpIKXMDubA
 
 settings:
   encodeUrl: true
