@@ -5,14 +5,10 @@ info:
 
 http:
   method: GET
-  url: "{{url-nginx}}user-service/api/user/:ID"
+  url: "{{url-nginx}}user-service/api/user"
   headers:
     - name: Authorization
-      value: Bearer {{token}}
-  params:
-    - name: ID
-      value: "10"
-      type: path
+      value: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEwLCJ0ZW5hbnRfaWQiOjE1LCJlbWFpbCI6ImdlcmFAZW1haWwuY29tIiwidXNlcm5hbWUiOiJnZXJhIiwicm9sZV9pZCI6MSwicm9sZV9uYW1lIjoiQWRtaW4iLCJleHAiOjE3NzQ5NDE0MjUsImlhdCI6MTc3NDk0MDUyNX0.2MDPGpCWqyucEtiHMZLcjqxQ3Mukx5njWI-O_TuzJx8
   body:
     type: json
     data: ""

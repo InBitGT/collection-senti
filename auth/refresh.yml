@@ -11,7 +11,7 @@ http:
     data: |-
       {
         "user_id": 10,
-        "refresh_token": "1dea61ff90aa075b3807027a216278ca2b1668688218abf4bab2e8c24f99c345"
+        "refresh_token": "4d2ddb68e2b5046df295f5a9dd1da47f6de5b62eda10fc9e2f05e94fbf7a1612"
       }
   auth: inherit
 

@@ -1,0 +1,26 @@
+info:
+  name: update
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: "{{url-inventory}}inventory-service/api/warehouse/3"
+  body:
+    type: json
+    data: |-
+      {
+        "branch_id": 1,
+        "code": "BOD-01",
+        "name": "Bodega Central 1",
+        "type": "storage",
+        "description": "Bodega principal",
+        "is_default": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -5,10 +5,10 @@ info:
 
 http:
   method: GET
-  url: "{{url-auth}}auth-service/api/auth/verify"
+  url: "{{url-nginx}}auth-service/api/auth/verify"
   headers:
     - name: Authorization
-      value: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEwLCJ0ZW5hbnRfaWQiOjE1LCJlbWFpbCI6ImdlcmFAZW1haWwuY29tIiwidXNlcm5hbWUiOiJnZXJhIiwicm9sZV9pZCI6MSwicm9sZV9uYW1lIjoiQWRtaW4iLCJleHAiOjE3NzQ4OTEyMzYsImlhdCI6MTc3NDg5MDMzNn0.TgTOTqogMCXk7AR57Q22i3-LLBWFJYZ_Xj54lnd113U
+      value: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEwLCJ0ZW5hbnRfaWQiOjE1LCJ0ZW5hbnRfbmFtZSI6IlNlbnRpIE5hbWUiLCJlbWFpbCI6ImdlcmFAZW1haWwuY29tIiwidXNlcm5hbWUiOiJnZXJhIiwicm9sZV9pZCI6MSwicm9sZV9uYW1lIjoiQWRtaW4iLCJleHAiOjE3NzUyOTExNjksImlhdCI6MTc3NTI4NzU2OX0.7rYkPVNpDgbueHomMrJ7mIscvtilQZs9rLt0ni3xs58
   body:
     type: json
     data: ""

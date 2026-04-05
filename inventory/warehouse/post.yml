@@ -1,0 +1,26 @@
+info:
+  name: post
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/warehouse"
+  body:
+    type: json
+    data: |-
+      {
+        "branch_id": 3,
+        "code": "BOD-01",
+        "name": "Bodega Central",
+        "type": "storage",
+        "description": "Bodega principal de inventario",
+        "is_default": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

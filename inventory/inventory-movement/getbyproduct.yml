@@ -1,0 +1,19 @@
+info:
+  name: getbyproduct
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{url-inventory}}inventory-service/api/inventory-movement?product_id=6"
+  params:
+    - name: product_id
+      value: "6"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

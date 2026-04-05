@@ -14,3 +14,5 @@ variables:
     value: http://localhost:8083/
   - name: url-nginx
     value: https://dev.inbit.space/
+  - name: url-inventory
+    value: http://localhost:8087/

@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: "{{urlLocal-user}}user-service/api/user"
+  url: "{{url-nginx}}user-service/api/user/admin"
   body:
     type: json
     data: |-
