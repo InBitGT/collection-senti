@@ -16,3 +16,5 @@ variables:
     value: https://dev.inbit.space/
   - name: url-inventory
     value: http://localhost:8087/
+  - name: url-menu
+    value: http://localhost:8088/

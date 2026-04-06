@@ -12,15 +12,14 @@ http:
       {
         "tenant_id": 1,
         "category_id": 1,
-        "name": "Cafe Dulce New Gen",
-        "description": "Cafe dulce recién sacado del cafetal",
-        "sku": "CAF-DC-001",
-        "barcode": "750100000002",
-        "brand": "Cafe Senti",
-        "type": "ingredient",
+        "name": "Pan con jamon",
+        "description": "Pan que tiene jamon",
+        "sku": "PAN-JM-001",
+        "barcode": "950100000001",
+        "brand": "Panaderia Senti",
+        "type": "menu_item",
         "unit_of_measure": "unit",
-        "average_cost": 1.5,
-        "requires_batch": true,
+        "requires_batch": false,
         "availability_status": "available",
         "picture": null
       }
