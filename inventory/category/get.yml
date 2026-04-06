@@ -5,11 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{url-inventory}}inventory-service/api/category?tenant_id=2"
-  params:
-    - name: tenant_id
-      value: "2"
-      type: query
+  url: "{{url-inventory}}inventory-service/api/category"
   auth: inherit
 
 settings:
