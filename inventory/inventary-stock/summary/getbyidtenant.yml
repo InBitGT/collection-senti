@@ -5,10 +5,13 @@ info:
 
 http:
   method: GET
-  url: "{{url-inventory}}inventory-service/api/inventory-stock/summary?tenant_id=1"
+  url: "{{url-nginx}}inventory-service/api/inventory-stock/summary?tenant_id=2"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
   params:
     - name: tenant_id
-      value: "1"
+      value: "2"
       type: query
   auth: inherit
 

@@ -5,7 +5,10 @@ info:
 
 http:
   method: GET
-  url: "{{url-inventory}}inventory-service/api/inventory-movement?tenant_id=1"
+  url: "{{url-nginx}}inventory-service/api/inventory-movement?tenant_id=1"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
   params:
     - name: tenant_id
       value: "1"

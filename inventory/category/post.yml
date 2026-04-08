@@ -5,7 +5,10 @@ info:
 
 http:
   method: POST
-  url: "{{url-inventory}}inventory-service/api/category"
+  url: "{{url-nginx}}inventory-service/api/category"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
   body:
     type: json
     data: |-

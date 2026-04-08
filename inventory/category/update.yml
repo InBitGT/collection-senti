@@ -5,7 +5,10 @@ info:
 
 http:
   method: PUT
-  url: "{{url-inventory}}inventory-service/api/category/1"
+  url: "{{url-nginx}}inventory-service/api/category/1"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
   body:
     type: json
     data: |-

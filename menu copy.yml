@@ -6,6 +6,9 @@ info:
 http:
   method: GET
   url: "{{urlDev}}module-service/api/role-permission-module/menu/:RolId"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
   params:
     - name: RolId
       value: "1"
