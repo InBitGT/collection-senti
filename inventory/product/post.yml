@@ -12,17 +12,18 @@ http:
       {
         "tenant_id": 1,
         "category_id": 1,
-        "name": "Cafe Dulce New Gen",
-        "description": "Cafe dulce recién sacado del cafetal",
-        "sku": "CAF-DC-001",
-        "barcode": "750100000002",
-        "brand": "Cafe Senti",
+        "name": "Pan",
+        "description": "Pan francés",
+        "sku": "PAN-001",
+        "barcode": "123",
+        "brand": null,
         "type": "ingredient",
         "unit_of_measure": "unit",
-        "average_cost": 1.5,
+        "average_cost": 0.50,
         "requires_batch": true,
         "availability_status": "available",
-        "picture": null
+        "picture": null,
+        "is_modifier": false
       }
   auth: inherit
 
