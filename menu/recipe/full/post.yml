@@ -1,0 +1,65 @@
+info:
+  name: post
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{url-menu}}menu-service/api/menu-item/full"
+  body:
+    type: json
+    data: |-
+      {
+        "product": {
+          "tenant_id": 1,
+          "category_id": 2,
+          "name": "Capuchino",
+          "description": "Capuchino clásico",
+          "sku": "MENU-CAP-001",
+          "barcode": null,
+          "brand": null,
+          "type": "menu_item",
+          "unit_of_measure": "unit",
+          "average_cost": 0,
+          "requires_batch": false,
+          "availability_status": "available",
+          "picture": null
+        },
+        "recipe": {
+          "version": 1,
+          "ingredients": [
+            {
+              "ingredient_id": 5,
+              "quantity": 1,
+              "unit": "unit",
+              "waste_factor": 0
+            },
+            {
+              "ingredient_id": 8,
+              "quantity": 0.25,
+              "unit": "lt",
+              "waste_factor": 0
+            }
+          ]
+        },
+        "variants": [
+          {
+            "name": "Pequeño",
+            "price_adjustment": 0,
+            "adjustment_type": "fixed"
+          },
+          {
+            "name": "Grande",
+            "price_adjustment": 5,
+            "adjustment_type": "fixed"
+          }
+        ],
+        "modifiers": [1, 2]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

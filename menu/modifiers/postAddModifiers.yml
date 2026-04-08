@@ -1,0 +1,21 @@
+info:
+  name: postAddModifiers
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{url-menu}}menu-service/api/menu-item/10/modifiers"
+  body:
+    type: json
+    data: |-
+      {
+        "product_modifier_ids": [1, 2]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
