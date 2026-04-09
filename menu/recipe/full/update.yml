@@ -1,0 +1,53 @@
+info:
+  name: update
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{url-menu}}menu-service/api/menu-item/full/14"
+  body:
+    type: json
+    data: |-
+      {
+        "product": {
+          "category_id": 2,
+          "name": "Capuchino V2",
+          "description": "Capuchino actualizado",
+          "sku": "MENU-CAP-001",
+          "barcode": null,
+          "brand": null,
+          "type": "menu_item",
+          "unit_of_measure": "unit",
+          "average_cost": 0,
+          "requires_batch": false,
+          "availability_status": "available",
+          "picture": null
+        },
+        "recipe": {
+          "version": 2,
+          "ingredients": [
+            {
+              "ingredient_id": 5,
+              "quantity": 2,
+              "unit": "unit",
+              "waste_factor": 0
+            }
+          ]
+        },
+        "variants": [
+          {
+            "name": "Grande",
+            "price_adjustment": 7,
+            "adjustment_type": "fixed"
+          }
+        ],
+        "modifiers": [1, 2]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

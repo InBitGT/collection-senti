@@ -5,7 +5,7 @@ info:
 
 http:
   method: DELETE
-  url: "{{url-inventory}}inventory-service/api/product/4"
+  url: "{{url-inventory}}inventory-service/api/product/13"
   auth: inherit
 
 settings:
