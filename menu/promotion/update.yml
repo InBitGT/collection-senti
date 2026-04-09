@@ -1,0 +1,25 @@
+info:
+  name: update
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{url-menu}}menu-service/api/promotion/2"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Promo desayuno",
+        "discount_type": "fixed",
+        "value": 5,
+        "starts_at": "2026-04-10T06:00:00Z",
+        "ends_at": "2026-04-30T18:00:00Z"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

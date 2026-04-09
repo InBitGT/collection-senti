@@ -1,0 +1,29 @@
+info:
+  name: post
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{url-menu}}menu-service/api/promotion"
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 1,
+        "name": "Promo desayuno inicial",
+        "discount_type": "fixed",
+        "value": 10,
+        "starts_at": "2026-04-10T06:00:00Z",
+        "ends_at": "2026-04-30T18:00:00Z",
+        "weekdays": "1,2,3,4,5",
+        "time_from": "06:00:00",
+        "time_to": "11:00:00"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

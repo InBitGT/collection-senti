@@ -1,0 +1,7 @@
+info:
+  name: promotion-product
+  type: folder
+  seq: 6
+
+request:
+  auth: inherit
