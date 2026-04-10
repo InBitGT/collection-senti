@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: "{{url-payment-client}}payment-client-service/api/order"
+  url: "{{url-nginx}}payment-client-service/api/order"
   body:
     type: json
     data: |-

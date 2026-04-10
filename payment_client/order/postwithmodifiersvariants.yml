@@ -33,10 +33,10 @@ http:
         },
         "items": [
           {
-            "product_id": 22,
-            "product_variant_id": 69,
+            "product_id": 61,
+            "product_variant_id": 71,
             "quantity": 1,
-            "modifier_product_ids": [24],
+            "modifier_product_ids": [59],
             "notes": "con modifiers"
           }
         ]
