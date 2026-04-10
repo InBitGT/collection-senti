@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{url-menu}}menu-service/api/menu-item/full/15"
+  url: "{{url-menu}}menu-service/api/menu-item/full/22"
   auth: inherit
 
 settings:

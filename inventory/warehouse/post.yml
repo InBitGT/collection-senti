@@ -10,8 +10,8 @@ http:
     type: json
     data: |-
       {
-        "branch_id": 3,
-        "code": "BOD-01",
+        "branch_id": 2,
+        "code": "BOD-02",
         "name": "Bodega Central",
         "type": "storage",
         "description": "Bodega principal de inventario",

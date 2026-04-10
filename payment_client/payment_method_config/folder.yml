@@ -1,0 +1,7 @@
+info:
+  name: payment_method_config
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

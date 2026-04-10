@@ -5,44 +5,46 @@ info:
 
 http:
   method: PUT
-  url: "{{url-menu}}menu-service/api/menu-item/full/14"
+  url: "{{url-menu}}menu-service/api/menu-item/full/22"
   body:
     type: json
     data: |-
       {
         "product": {
           "category_id": 2,
-          "name": "Capuchino V2",
-          "description": "Capuchino actualizado",
+          "name": "Capuchino o",
+          "description": "",
           "sku": "MENU-CAP-001",
-          "barcode": null,
-          "brand": null,
+          "barcode": "",
+          "brand": "",
           "type": "menu_item",
           "unit_of_measure": "unit",
           "average_cost": 0,
           "requires_batch": false,
           "availability_status": "available",
-          "picture": null
+          "picture": "",
+          "price": 25,
+          "currency": "GTQ"
         },
         "recipe": {
-          "version": 2,
+          "version": 1,
           "ingredients": [
             {
               "ingredient_id": 5,
-              "quantity": 2,
+              "quantity": 1,
               "unit": "unit",
               "waste_factor": 0
             }
           ]
         },
         "variants": [
-          {
-            "name": "Grande",
-            "price_adjustment": 7,
+              {
+            "name": "Mediano",
+            "price_adjustment": 3,
             "adjustment_type": "fixed"
           }
         ],
-        "modifiers": [1, 2]
+        "modifiers": [4]
       }
   auth: inherit
 
