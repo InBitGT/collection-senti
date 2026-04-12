@@ -12,7 +12,7 @@ http:
       {
         "tenant_id": 1,
         "category_id": 1,
-        "name": "Pan",
+        "name": "Pan ",
         "description": "Pan francés",
         "sku": "PAN-001",
         "barcode": "123",

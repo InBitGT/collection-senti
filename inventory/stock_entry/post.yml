@@ -20,43 +20,13 @@ http:
         "notes": "Ingreso mixto con productos con y sin lote",
         "items": [
           {
-            "product_id": 7,
+            "product_id": 59,
             "quantity": 10,
             "unit": "unit",
             "unit_cost": 5.5,
             "subtotal": 55,
             "expiration_date": "2026-12-31",
             "batch_number": "LOTE-P6-002",
-            "notes": "Producto sin lote"
-          },
-          {
-            "product_id": 8,
-            "quantity": 8,
-            "unit": "unit",
-            "unit_cost": 3.25,
-            "subtotal": 26,
-            "expiration_date": "2026-12-31",
-            "batch_number": "LOTE-P6-003",
-            "notes": "Otro producto sin lote"
-          },
-          {
-            "product_id": 5,
-            "quantity": 12,
-            "unit": "unit",
-            "unit_cost": 4,
-            "subtotal": 48,
-            "expiration_date": null,
-            "batch_number": null,
-            "notes": "Tercero sin lote"
-          },
-          {
-            "product_id": 6,
-            "quantity": 20,
-            "unit": "unit",
-            "unit_cost": 7.5,
-            "subtotal": 150,
-            "expiration_date": "2026-12-31",
-            "batch_number": "LOTE-P6-001",
             "notes": "Producto con lote"
           }
         ]

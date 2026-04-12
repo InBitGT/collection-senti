@@ -1,0 +1,21 @@
+info:
+  name: put
+  type: http
+  seq: 9
+
+http:
+  method: PUT
+  url: "{{url-payment-client}}payment-client-service/api/order/19/status"
+  body:
+    type: json
+    data: |-
+      {
+        "order_status": "completed"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

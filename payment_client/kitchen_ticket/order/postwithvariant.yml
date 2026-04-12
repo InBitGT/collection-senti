@@ -1,0 +1,50 @@
+info:
+  name: postwithvariant
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{url-nginx}}payment-client-service/api/order"
+  body:
+    type: json
+    data: |-
+      {
+        "branch_id": 1,
+        "warehouse_id": 1,
+        "user_id": 1,
+        "promotion_id": null,
+        "order_type": "dine_in",
+        "order_status": "created",
+        "channel": "pos",
+        "tax": 0,
+        "generate_kitchen_ticket": true,
+        "generate_fiscal_document": true,
+        "fiscal": {
+          "document_type": "receipt",
+          "series": "A",
+          "customer_nit": "CF",
+          "customer_name": "Consumidor Final"
+        },
+        "payment": {
+          "payment_method_id": 1,
+          "amount_received": 80,
+          "reference": null
+        },
+        "items": [
+          {
+            "product_id": 22,
+            "product_variant_id": 69,
+            "quantity": 2,
+            "modifier_product_ids": [],
+            "notes": "con variante"
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

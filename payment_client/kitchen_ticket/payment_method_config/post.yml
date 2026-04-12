@@ -1,0 +1,24 @@
+info:
+  name: post
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{url-payment-client}}payment-client-service/api/payment-method-config"
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 1,
+        "method": "cash",
+        "enabled": true,
+        "display_order": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

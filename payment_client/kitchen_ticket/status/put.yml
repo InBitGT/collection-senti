@@ -1,0 +1,21 @@
+info:
+  name: put
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: "{{url-payment-client}}payment-client-service/api/kitchen-ticket/1/status"
+  body:
+    type: json
+    data: |-
+      {
+        "ticket_status": "printed"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

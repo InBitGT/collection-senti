@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{url-inventory}}inventory-service/api/product/4"
+  url: "{{url-inventory}}inventory-service/api/product/68"
   auth: inherit
 
 settings:

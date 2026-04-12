@@ -11,9 +11,9 @@ http:
     data: |-
       {
         "tenant_id": 1,
-        "method": "cash",
+        "method": "card",
         "enabled": true,
-        "display_order": 1
+        "display_order": 2
       }
   auth: inherit
 

@@ -1,0 +1,21 @@
+info:
+  name: put
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{url-payment-client}}payment-client-service/api/fiscal-document/1/status"
+  body:
+    type: json
+    data: |-
+      {
+        "document_status": "voided"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

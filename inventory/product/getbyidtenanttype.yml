@@ -5,10 +5,10 @@ info:
 
 http:
   method: GET
-  url: "{{url-inventory}}inventory-service/api/product?tenant_id=1&type=ingredient"
+  url: "{{url-inventory}}inventory-service/api/product?tenant_id=2&type=ingredient"
   params:
     - name: tenant_id
-      value: "1"
+      value: "2"
       type: query
     - name: type
       value: ingredient

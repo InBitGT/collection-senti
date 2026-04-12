@@ -1,0 +1,19 @@
+info:
+  name: getbypaymentmethod
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{url-payment-client}}payment-client-service/api/payment?payment_method_id=1"
+  params:
+    - name: payment_method_id
+      value: "1"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
