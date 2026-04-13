@@ -12,14 +12,14 @@ http:
       {
         "product": {
           "tenant_id": 1,
-          "category_id": 1,
-          "name": "Pan con carne",
+          "category_id": 29,
+          "name": "Latte",
           "sku": "MENU-PCC-001",
           "type": "menu_item",
           "unit_of_measure": "unit",
           "availability_status": "available",
           "picture": null,
-          "price": 15,
+          "price": 25,
           "currency": "GTQ"
         },
         "recipe": {

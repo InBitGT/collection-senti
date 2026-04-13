@@ -1,0 +1,22 @@
+info:
+  name: post
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{url-payment-client}}payment-client-service/api/prep-station-category"
+  body:
+    type: json
+    data: |-
+      {
+        "prep_station_id": 2,
+        "category_id": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

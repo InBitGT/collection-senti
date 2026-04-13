@@ -36,7 +36,16 @@ http:
             "product_id": 61,
             "product_variant_id": 71,
             "quantity": 1,
-            "modifier_product_ids": [59],
+            "modifier_product_ids": [
+              59
+            ],
+            "notes": "con modifiers"
+          },
+          {
+            "product_id": 79,
+            "product_variant_id": 81,
+            "quantity": 1,
+            "modifier_product_ids": [],
             "notes": "con modifiers"
           }
         ]

@@ -11,8 +11,8 @@ http:
     data: |-
       {
         "tenant_id": 1,
-        "name": "Panes",
-        "description": "Panes dulces y salados",
+        "name": "Bebidas Calientes",
+        "description": "Bebidas Calientes",
         "parent_id": null,
         "sort_order": 1
       }

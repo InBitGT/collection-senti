@@ -1,0 +1,7 @@
+info:
+  name: prep_station_category
+  type: folder
+  seq: 7
+
+request:
+  auth: inherit

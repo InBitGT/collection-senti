@@ -5,7 +5,7 @@ info:
 
 http:
   method: PUT
-  url: "{{url-payment-client}}payment-client-service/api/order/19/status"
+  url: "{{url-payment-client}}payment-client-service/api/order/21/status"
   body:
     type: json
     data: |-

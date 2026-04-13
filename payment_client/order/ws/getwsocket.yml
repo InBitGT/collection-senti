@@ -1,0 +1,11 @@
+info:
+  name: getwsocket
+  type: websocket
+  seq: 2
+
+websocket:
+  url: "{{url-payment-client}}payment-client-service/api/ws/orders"
+  message:
+    type: json
+    data: "{}"
+  auth: inherit
