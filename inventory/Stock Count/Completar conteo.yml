@@ -1,0 +1,39 @@
+info:
+  name: Completar conteo
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{base_url}}/stock-count/{{count_id}}/complete"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "items": [
+          {
+            "product_id": 1,
+            "batch_id": null,
+            "counted_qty": 48,
+            "counted_by": "María García"
+          },
+          {
+            "product_id": 2,
+            "batch_id": 3,
+            "counted_qty": 22,
+            "counted_by": "María García"
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: Actualiza las cantidades finales y pasa a completed. Solo desde in_progress

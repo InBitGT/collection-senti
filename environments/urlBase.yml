@@ -20,3 +20,7 @@ variables:
     value: http://localhost:8088/
   - name: url-payment-client
     value: http://localhost:8089/
+  - name: url-nginx-prod
+    value: https://api.inbit.space/
+  - name: base_url
+    value: http://localhost:8087/inventory-service/api

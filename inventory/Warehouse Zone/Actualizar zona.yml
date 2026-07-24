@@ -1,0 +1,29 @@
+info:
+  name: Actualizar zona
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{base_url}}/warehouse-zone/{{zone_id}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Zona A Actualizada",
+        "code": "ZA2",
+        "zone_type": "zone",
+        "status": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: Actualiza. No puede asignarse como su propio padre

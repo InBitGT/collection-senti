@@ -1,0 +1,30 @@
+info:
+  name: Crear conteo
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/stock-count"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 1,
+        "warehouse_id": 1,
+        "user_id": 1,
+        "scheduled_date": "2026-07-01T08:00:00Z",
+        "scope_notes": "Solo categoría bebidas"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Crea un conteo programado. Estado inicial: scheduled"

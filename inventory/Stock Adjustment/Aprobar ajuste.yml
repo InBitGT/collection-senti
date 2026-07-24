@@ -1,0 +1,28 @@
+info:
+  name: Aprobar ajuste
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/stock-adjustment/{{adjustment_id}}/approve"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "approved_by": 5,
+        "adjustment_date": "2026-07-02T00:00:00Z",
+        "notes": "Aprobado tras revisión"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: approved_by debe ser distinto de requested_by. Actualiza inventory_stock y genera inventory_movement por cada item

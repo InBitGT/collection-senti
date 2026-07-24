@@ -1,0 +1,29 @@
+info:
+  name: Crear unidad
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/unit-of-measure"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 1,
+        "name": "Caja",
+        "code": "CJ",
+        "uom_type": "unit"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Crea una nueva unidad. uom_type: unit | weight | volume | length"

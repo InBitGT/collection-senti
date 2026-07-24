@@ -1,0 +1,27 @@
+info:
+  name: Listar capas por producto/almacén
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{base_url}}/cost-layer"
+  headers:
+    - name: Content-Type
+      value: application/json
+  params:
+    - name: product_id
+      value: "1"
+      type: query
+    - name: warehouse_id
+      value: "1"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: Lista todas las capas de un producto en un almacén, ordenadas de más antigua a más nueva. Ambos parámetros son requeridos

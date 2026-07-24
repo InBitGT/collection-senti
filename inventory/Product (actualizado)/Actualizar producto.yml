@@ -1,0 +1,27 @@
+info:
+  name: Actualizar producto
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: "{{base_url}}/product/{{product_id}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "unit_of_measure_id": 2,
+        "name": "Agua 500ml Actualizada"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: unit_of_measure_id es opcional en update. Si se envía, debe existir en unit_of_measure

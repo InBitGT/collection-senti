@@ -1,0 +1,34 @@
+info:
+  name: Crear producto
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base_url}}/product"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 1,
+        "category_id": 2,
+        "name": "Agua 500ml",
+        "sku": "AGU-500",
+        "type": "storable",
+        "unit_of_measure_id": 1,
+        "average_cost": 0,
+        "requires_batch": false,
+        "availability_status": "available"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: unit_of_measure_id reemplaza al anterior unit_of_measure (string). Obligatorio en create

@@ -1,0 +1,24 @@
+name: urlBase - Copy
+variables:
+  - name: urlLocal-user
+    value: http://localhost:8084/
+  - name: urlDev
+    value: https://dev.inbit.space/
+  - name: url-module
+    value: http://localhost:8085/module-service/api/
+  - name: local
+    value: "http://localhost:"
+  - name: url-payment
+    value: http://localhost:8086/payment-service/api/
+  - name: url-auth
+    value: http://localhost:8083/
+  - name: url-nginx
+    value: https://dev.inbit.space/
+  - name: url-inventory
+    value: http://localhost:8087/
+  - name: url-menu
+    value: http://localhost:8088/
+  - name: url-payment-client
+    value: http://localhost:8089/
+  - name: url-nginx-prod
+    value: https://api.inbit.space/

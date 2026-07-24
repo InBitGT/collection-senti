@@ -1,0 +1,46 @@
+info:
+  name: Crear ajuste
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/stock-adjustment"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 1,
+        "warehouse_id": 1,
+        "requested_by": 2,
+        "stock_count_id": 1,
+        "notes": "Diferencia encontrada en conteo del 01/07",
+        "items": [
+          {
+            "product_id": 1,
+            "batch_id": null,
+            "stock_count_item_id": 1,
+            "qty_difference": -2,
+            "unit_cost": 15.5
+          },
+          {
+            "product_id": 2,
+            "batch_id": 3,
+            "stock_count_item_id": 2,
+            "qty_difference": 2,
+            "unit_cost": 8.0
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "qty_difference negativo = hay menos stock del esperado. positivo = hay más. Estado inicial: pending_approval"

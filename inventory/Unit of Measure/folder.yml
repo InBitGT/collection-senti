@@ -1,0 +1,7 @@
+info:
+  name: Unit of Measure
+  type: folder
+  seq: 11
+
+request:
+  auth: inherit

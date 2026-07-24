@@ -1,0 +1,30 @@
+info:
+  name: Listar zonas
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{base_url}}/warehouse-zone"
+  headers:
+    - name: Content-Type
+      value: application/json
+  params:
+    - name: warehouse_id
+      value: "1"
+      type: query
+    - name: zone_type
+      value: ""
+      type: query
+    - name: parent_zone_id
+      value: ""
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Lista zonas activas. Filtros: warehouse_id, zone_type (zone|aisle|shelf|position), parent_zone_id"

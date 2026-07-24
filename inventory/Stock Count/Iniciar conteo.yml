@@ -1,0 +1,39 @@
+info:
+  name: Iniciar conteo
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{base_url}}/stock-count/{{count_id}}/start"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "items": [
+          {
+            "product_id": 1,
+            "batch_id": null,
+            "counted_qty": 50,
+            "counted_by": "Juan Pérez"
+          },
+          {
+            "product_id": 2,
+            "batch_id": 3,
+            "counted_qty": 20,
+            "counted_by": "Juan Pérez"
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: Congela system_qty desde inventory_stock y pasa a in_progress. Solo desde scheduled

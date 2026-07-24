@@ -1,0 +1,7 @@
+info:
+  name: Stock Adjustment
+  type: folder
+  seq: 15
+
+request:
+  auth: inherit

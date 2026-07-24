@@ -1,0 +1,30 @@
+info:
+  name: Listar conteos
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{base_url}}/stock-count"
+  headers:
+    - name: Content-Type
+      value: application/json
+  params:
+    - name: tenant_id
+      value: "1"
+      type: query
+    - name: warehouse_id
+      value: ""
+      type: query
+    - name: count_status
+      value: ""
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Filtros: tenant_id, warehouse_id, count_status (scheduled|in_progress|completed|cancelled)"

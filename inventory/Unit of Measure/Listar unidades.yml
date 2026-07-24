@@ -1,0 +1,27 @@
+info:
+  name: Listar unidades
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{base_url}}/unit-of-measure"
+  headers:
+    - name: Content-Type
+      value: application/json
+  params:
+    - name: tenant_id
+      value: "1"
+      type: query
+    - name: uom_type
+      value: ""
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Lista unidades activas. Filtros: tenant_id, uom_type (unit|weight|volume|length)"

@@ -1,0 +1,7 @@
+info:
+  name: Warehouse (actualizado)
+  type: folder
+  seq: 19
+
+request:
+  auth: inherit

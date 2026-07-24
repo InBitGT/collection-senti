@@ -1,0 +1,20 @@
+info:
+  name: Cancelar merma
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{base_url}}/scrap/{{scrap_id}}/cancel"
+  headers:
+    - name: Content-Type
+      value: application/json
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: No permitido si ya está confirmed

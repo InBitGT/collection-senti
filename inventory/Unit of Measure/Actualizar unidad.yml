@@ -1,0 +1,29 @@
+info:
+  name: Actualizar unidad
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{base_url}}/unit-of-measure/{{uom_id}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Caja Grande",
+        "code": "CJG",
+        "uom_type": "unit",
+        "status": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: Actualiza. Todos los campos son opcionales

@@ -1,0 +1,29 @@
+info:
+  name: Consumir capas (FIFO)
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{base_url}}/cost-layer/consume"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "product_id": 1,
+        "warehouse_id": 1,
+        "movement_id": 78,
+        "qty_needed": 60
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: Recorre las capas disponibles de más antigua a más nueva hasta cubrir qty_needed. Devuelve total_cost y detalle por capa consumida

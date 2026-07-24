@@ -1,0 +1,27 @@
+info:
+  name: Editar conteo
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{base_url}}/stock-count/{{count_id}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "scheduled_date": "2026-07-05T08:00:00Z",
+        "scope_notes": "Almacén completo"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: Solo editable en estado scheduled

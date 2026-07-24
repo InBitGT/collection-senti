@@ -1,0 +1,28 @@
+info:
+  name: Resolve conversión
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{base_url}}/uom-conversion"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "from_uom_id": 1,
+        "to_uom_id": 2,
+        "factor": 12
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: 1 from_uom = factor to_uom. Valida que ambas UoM existan y sean distintas

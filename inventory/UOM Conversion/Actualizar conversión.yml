@@ -1,0 +1,27 @@
+info:
+  name: Actualizar conversión
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{base_url}}/uom-conversion/{{conversion_id}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "factor": 24,
+        "status": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: Actualiza el factor o el estado

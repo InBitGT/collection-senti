@@ -1,0 +1,30 @@
+info:
+  name: Crear capa
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/cost-layer"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "product_id": 1,
+        "warehouse_id": 1,
+        "source_movement_id": 45,
+        "original_qty": 100,
+        "unit_cost": 15.5
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: Crea una capa al recibir mercancía en modo FIFO. remaining_qty inicia igual a original_qty

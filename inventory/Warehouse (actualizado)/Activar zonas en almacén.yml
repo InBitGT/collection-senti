@@ -1,0 +1,26 @@
+info:
+  name: Activar zonas en almacén
+  type: http
+  seq: 1
+
+http:
+  method: PUT
+  url: "{{base_url}}/warehouse/{{warehouse_id}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "uses_zones": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: uses_zones = true indica que este almacén maneja ubicaciones por zona. Nuevo campo, el resto de campos siguen igual

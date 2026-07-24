@@ -1,0 +1,26 @@
+info:
+  name: Confirmar merma
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base_url}}/scrap/{{scrap_id}}/confirm"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "user_id": 3
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: Ejecuta adjustment_out por cada item. Solo desde draft. No reversible
