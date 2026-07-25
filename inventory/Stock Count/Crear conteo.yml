@@ -15,9 +15,23 @@ http:
       {
         "tenant_id": 1,
         "warehouse_id": 1,
-        "user_id": 1,
-        "scheduled_date": "2026-07-01T08:00:00Z",
-        "scope_notes": "Solo categoría bebidas"
+        "user_id": 5,
+        "scope_notes": "Papelería zona A",
+        "items": [
+          { "product_id": 6, 
+           "counted_qty": 56, 
+           "counted_by": null 
+          },
+          { 
+            "product_id": 7, 
+            "counted_qty": 12, 
+            "counted_by": null },
+          {
+            "product_id": 8,
+            "counted_qty": 6,
+            "counted_by": null
+          }
+        ]
       }
   auth: inherit
 

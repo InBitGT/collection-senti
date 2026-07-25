@@ -11,6 +11,11 @@ http:
       value: application/json
   auth: inherit
 
+runtime:
+  variables:
+    - name: count_id
+      value: "1"
+
 settings:
   encodeUrl: true
   timeout: 0
