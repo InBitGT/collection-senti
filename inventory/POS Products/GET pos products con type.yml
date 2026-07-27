@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{url-inventory}}/inventory-service/api/pos/products?warehouse_id=1&tenant_id=1&type=finished_product"
+  url: "{{url-inventory}}inventory-service/api/pos/products?warehouse_id=1&tenant_id=1&type=finished_product"
   headers:
     - name: Content-Type
       value: application/json
