@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{base_url}}/stock-count/stock?warehouse_id=1&tenant_id=1&category_id=2&warehouse_zone_id=3"
+  url: "{{base_url}}/stock-count/stock?warehouse_id=1&tenant_id=1"
   headers:
     - name: Content-Type
       value: application/json
@@ -15,12 +15,6 @@ http:
       type: query
     - name: tenant_id
       value: "1"
-      type: query
-    - name: category_id
-      value: "2"
-      type: query
-    - name: warehouse_zone_id
-      value: "3"
       type: query
   auth: inherit
 

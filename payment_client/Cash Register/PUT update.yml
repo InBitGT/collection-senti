@@ -1,0 +1,24 @@
+info:
+  name: PUT update
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{url-payment}}/payment-client-service/api/cash-register/1"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Caja 1"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

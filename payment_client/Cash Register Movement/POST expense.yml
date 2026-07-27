@@ -1,0 +1,28 @@
+info:
+  name: POST expense
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{url-payment}}/payment-client-service/api/cash-register-movement"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "cash_register_session_id": 1,
+        "user_id": 5,
+        "movement_type": "expense",
+        "amount": 100.00,
+        "description": "Retiro de efectivo"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

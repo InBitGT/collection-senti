@@ -1,0 +1,27 @@
+info:
+  name: POST create
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{url-inventory}}/inventory-service/api/wholesale-rule"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 1,
+        "product_id": 10,
+        "min_quantity": 12,
+        "discount_percentage": 10
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

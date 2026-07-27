@@ -1,0 +1,7 @@
+info:
+  name: POS Products
+  type: folder
+  seq: 21
+
+request:
+  auth: inherit

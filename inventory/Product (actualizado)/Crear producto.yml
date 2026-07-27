@@ -15,10 +15,10 @@ http:
       {
         "tenant_id": 1,
         "category_id": 2,
-        "name": "Agua 500ml",
+        "name": "Agua 1000ml",
         "sku": "AGU-500",
         "type": "storable",
-        "unit_of_measure_id": 1,
+        "unit_of_measure_id": 16,
         "average_cost": 0,
         "requires_batch": false,
         "availability_status": "available"

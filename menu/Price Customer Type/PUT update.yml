@@ -1,0 +1,24 @@
+info:
+  name: PUT update
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{url-menu}}/menu-service/api/price-customer-type/1"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "amount": 165.00
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

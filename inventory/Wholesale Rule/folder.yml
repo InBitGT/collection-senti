@@ -1,0 +1,7 @@
+info:
+  name: Wholesale Rule
+  type: folder
+  seq: 20
+
+request:
+  auth: inherit

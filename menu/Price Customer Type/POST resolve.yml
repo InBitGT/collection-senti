@@ -1,0 +1,25 @@
+info:
+  name: POST resolve
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{url-menu}}/menu-service/api/price-customer-type/resolve"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "product_id": 10,
+        "customer_type_id": 3
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

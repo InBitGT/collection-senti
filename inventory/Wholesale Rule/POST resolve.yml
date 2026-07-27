@@ -1,0 +1,27 @@
+info:
+  name: POST resolve
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{url-inventory}}/inventory-service/api/wholesale-rule/resolve"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 1,
+        "product_id": 10,
+        "category_id": 2,
+        "quantity": 12
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

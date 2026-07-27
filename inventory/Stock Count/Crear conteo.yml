@@ -18,7 +18,8 @@ http:
         "user_id": 5,
         "scope_notes": "Papelería zona A",
         "items": [
-          { "product_id": 6, 
+          { 
+           "product_id": 6, 
            "counted_qty": 56, 
            "counted_by": null 
           },

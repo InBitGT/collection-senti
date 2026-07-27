@@ -5,10 +5,10 @@ info:
 
 http:
   method: GET
-  url: "{{url-payment-client}}payment-client-service/api/fiscal-document?order_id=3"
+  url: "{{url-payment-client}}payment-client-service/api/fiscal-document?tenant_id=1"
   params:
-    - name: order_id
-      value: "3"
+    - name: tenant_id
+      value: "1"
       type: query
   auth: inherit
 

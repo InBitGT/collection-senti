@@ -1,0 +1,25 @@
+info:
+  name: POST close
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{url-payment}}/payment-client-service/api/cash-register-session/1/close"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "user_id": 5,
+        "closing_amount": 1250.00
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

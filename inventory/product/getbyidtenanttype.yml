@@ -5,13 +5,13 @@ info:
 
 http:
   method: GET
-  url: "{{url-inventory}}inventory-service/api/product?tenant_id=2&type=ingredient"
+  url: "{{url-inventory}}inventory-service/api/product?tenant_id=1&category_id=1"
   params:
     - name: tenant_id
-      value: "2"
+      value: "1"
       type: query
-    - name: type
-      value: ingredient
+    - name: category_id
+      value: "1"
       type: query
   auth: inherit
 

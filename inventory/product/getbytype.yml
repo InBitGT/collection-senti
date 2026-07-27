@@ -5,10 +5,10 @@ info:
 
 http:
   method: GET
-  url: "{{url-inventory}}inventory-service/api/product?type=finished_product"
+  url: "{{url-inventory}}inventory-service/api/product?type=ingredient"
   params:
     - name: type
-      value: finished_product
+      value: ingredient
       type: query
   auth: inherit
 

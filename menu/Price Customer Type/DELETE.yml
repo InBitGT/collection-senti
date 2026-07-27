@@ -1,0 +1,18 @@
+info:
+  name: DELETE
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{url-menu}}/menu-service/api/price-customer-type/1"
+  headers:
+    - name: Content-Type
+      value: application/json
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

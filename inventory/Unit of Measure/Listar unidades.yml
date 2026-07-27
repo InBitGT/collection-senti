@@ -5,18 +5,17 @@ info:
 
 http:
   method: GET
-  url: "{{base_url}}/unit-of-measure"
+  url: "{{url-nginx-prod}}inventory-service/api/unit-of-measure?tenant_id=6"
   headers:
     - name: Content-Type
       value: application/json
+      disabled: true
+    - name: Authorization
+      value: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjIsInRlbmFudF9pZCI6MiwidGVuYW50X25hbWUiOiJTZW50aSIsImVtYWlsIjoic21lamlhQGdtYWlsLmNvbSIsInVzZXJuYW1lIjoic21lamlhIiwicm9sZV9pZCI6MSwicm9sZV9uYW1lIjoiQWRtaW5pc3RyYXRpdm8iLCJicmFuY2hfaWQiOjIsIndhcmVob3VzZV9pZCI6NywiZXhwIjoxNzg1MTkyODAwLCJpYXQiOjE3ODUxMDY0MDB9.-P6Dy6QuaSbfxgq-qcUaIPXhoHITnnKeuUDNy2tvAGE
   params:
     - name: tenant_id
-      value: "1"
+      value: "6"
       type: query
-    - name: uom_type
-      value: ""
-      type: query
-  auth: inherit
 
 settings:
   encodeUrl: true

@@ -1,0 +1,7 @@
+info:
+  name: Cash Register Movement
+  type: folder
+  seq: 11
+
+request:
+  auth: inherit

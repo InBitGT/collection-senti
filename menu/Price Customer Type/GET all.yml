@@ -1,0 +1,22 @@
+info:
+  name: GET all
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{url-menu}}/menu-service/api/price-customer-type?product_id=10"
+  headers:
+    - name: Content-Type
+      value: application/json
+  params:
+    - name: product_id
+      value: "10"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

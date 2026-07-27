@@ -1,0 +1,25 @@
+info:
+  name: GET pos products
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{url-inventory}}/inventory-service/api/pos/products?warehouse_id=1&tenant_id=1"
+  headers:
+    - name: Content-Type
+      value: application/json
+  params:
+    - name: warehouse_id
+      value: "1"
+      type: query
+    - name: tenant_id
+      value: "1"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
