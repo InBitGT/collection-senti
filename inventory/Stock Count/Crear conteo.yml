@@ -26,12 +26,7 @@ http:
           { 
             "product_id": 7, 
             "counted_qty": 12, 
-            "counted_by": null },
-          {
-            "product_id": 8,
-            "counted_qty": 6,
-            "counted_by": null
-          }
+            "counted_by": null }
         ]
       }
   auth: inherit

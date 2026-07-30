@@ -5,17 +5,19 @@ info:
 
 http:
   method: POST
-  url: "{{url-inventory}}inventory-service/api/product/full"
+  url: "{{url-nginx-prod}}inventory-service/api/product/full"
   headers:
     - name: Content-Type
       value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
   body:
     type: json
     data: |-
       {
         "tenant_id": 2,
         "category_id": 2,
-        "name": "Lápiz",
+        "name": "Lápiz b1",
         "sku": "LAP-001",
         "type": "finished_product",
         "availability_status": "available",
