@@ -15,6 +15,22 @@ http:
       }
   auth: inherit
 
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        // Script > Post Response (en Bruno)
+
+        const body = res.getBody();
+
+        // Guardar el access_token como variable de ENTORNO (persiste)
+        bru.setEnvVar("access_token", body.data.access_token);
+
+        // También podés guardar el refresh_token, por si lo necesitás
+        bru.setEnvVar("refresh_token", body.data.refresh_token);
+
+        console.log("Access token guardado:", body.data.access_token);
+
 settings:
   encodeUrl: true
   timeout: 0

@@ -1,0 +1,55 @@
+info:
+  name: Get producto full
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/product/full"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 1,
+        "category_id": 2,
+        "name": "Agua de coco",
+        "sku": "ACO-500",
+        "type": "finished_product",
+        "unit_of_measure_id": 5,
+        "average_cost": 85.50,
+        "availability_status": "available",
+        "price": {
+          "amount": 202.00,
+          "currency": "GTQ"
+        },
+        "conversions": [
+          {
+            "from_uom_id": 10,
+            "to_uom_id": 5,
+            "factor": 12
+          }
+        ],
+        "customer_type_prices": [
+          {
+            "customer_type_id": 3,
+            "amount": 177.76,
+            "currency": "GTQ"
+          }
+        ],
+        "wholesale_rule": {
+          "min_quantity": 12,
+          "discount_percentage": 10
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: unit_of_measure_id reemplaza al anterior unit_of_measure (string). Obligatorio en create

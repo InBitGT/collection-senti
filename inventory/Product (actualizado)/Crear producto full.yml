@@ -1,0 +1,53 @@
+info:
+  name: Crear producto full
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/product/full"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 2,
+        "category_id": 2,
+        "name": "Lápiz",
+        "sku": "LAP-001",
+        "type": "finished_product",
+        "availability_status": "available",
+        "price": { 
+          "amount": 1.00, 
+          "currency": "GTQ" 
+        },
+        "conversions": [
+          {
+            "from_uom_id": 13,
+            "to_uom_id": 9,
+            "factor": 10,
+            "price_per_uom": {
+              "amount": 8.00,
+              "currency": "GTQ",
+              "wholesale_min_qty": 5,
+              "wholesale_amount": 7.50
+            }
+          }
+        ],
+        "wholesale_rule": 
+        { 
+          "min_quantity": 10, 
+          "discount_percentage": 10 
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: unit_of_measure_id reemplaza al anterior unit_of_measure (string). Obligatorio en create
