@@ -16,7 +16,7 @@ http:
 runtime:
   variables:
     - name: uom_id
-      value: "13"
+      value: "17"
 
 settings:
   encodeUrl: true

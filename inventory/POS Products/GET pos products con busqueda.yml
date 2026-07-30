@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{url-inventory}}/inventory-service/api/pos/products?warehouse_id=1&tenant_id=1&search=agua"
+  url: "{{url-inventory}}inventory-service/api/pos/products?warehouse_id=1&tenant_id=1&search=dulce"
   headers:
     - name: Content-Type
       value: application/json
@@ -17,7 +17,7 @@ http:
       value: "1"
       type: query
     - name: search
-      value: agua
+      value: dulce
       type: query
   auth: inherit
 

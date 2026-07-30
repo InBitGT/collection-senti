@@ -13,10 +13,9 @@ http:
     type: json
     data: |-
       {
-        "from_uom_id": 16,
+        "from_uom_id": 19,
         "to_uom_id": 17,
-        "factor": 1000,
-        "product_id": 1
+        "factor": 1000
       }
   auth: inherit
 

@@ -9,7 +9,7 @@ variables:
   - name: local
     value: "http://localhost:"
   - name: url-payment
-    value: http://localhost:8086/payment-service/api/
+    value: http://localhost:8089/
   - name: url-auth
     value: http://localhost:8083/
   - name: url-nginx

@@ -11,6 +11,11 @@ http:
       value: application/json
   auth: inherit
 
+runtime:
+  variables:
+    - name: conversion_id
+      value: "16"
+
 settings:
   encodeUrl: true
   timeout: 0

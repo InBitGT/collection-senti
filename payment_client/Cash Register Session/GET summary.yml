@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{url-payment}}/payment-client-service/api/cash-register-session/1/summary"
+  url: "{{url-payment}}payment-client-service/api/cash-register-session/2/summary"
   headers:
     - name: Content-Type
       value: application/json

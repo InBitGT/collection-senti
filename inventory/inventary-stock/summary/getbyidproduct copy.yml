@@ -5,10 +5,10 @@ info:
 
 http:
   method: GET
-  url: "{{url-inventory}}inventory-service/api/inventory-stock/summary?product_id=6"
+  url: "{{url-inventory}}inventory-service/api/inventory-stock/summary?product_id=10"
   params:
     - name: product_id
-      value: "6"
+      value: "10"
       type: query
   auth: inherit
 

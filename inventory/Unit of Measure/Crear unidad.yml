@@ -14,8 +14,8 @@ http:
     data: |-
       {
         "tenant_id": 1,
-        "name": "Mililitro",
-        "code": "ML",
+        "name": "Litro",
+        "code": "L",
         "uom_type": "volume"
       }
   auth: inherit
