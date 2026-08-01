@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{base_url}}/stock-adjustment"
+  url: "{{base_url}}/stock-adjustment?tenant_id=1"
   headers:
     - name: Content-Type
       value: application/json
@@ -16,12 +16,15 @@ http:
     - name: warehouse_id
       value: ""
       type: query
+      disabled: true
     - name: adjustment_status
       value: ""
       type: query
+      disabled: true
     - name: stock_count_id
       value: ""
       type: query
+      disabled: true
   auth: inherit
 
 settings:

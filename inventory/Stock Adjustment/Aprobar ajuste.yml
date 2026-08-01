@@ -14,10 +14,14 @@ http:
     data: |-
       {
         "approved_by": 5,
-        "adjustment_date": "2026-07-02T00:00:00Z",
         "notes": "Aprobado tras revisión"
       }
   auth: inherit
+
+runtime:
+  variables:
+    - name: adjustment_id
+      value: "15"
 
 settings:
   encodeUrl: true
