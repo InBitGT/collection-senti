@@ -5,23 +5,25 @@ info:
 
 http:
   method: POST
-  url: "{{base_url}}/stock-adjustment/{{adjustment_id}}/approve"
+  url: "{{url-nginx-prod}}inventory-service/api/stock-adjustment/{{adjustment_id}}/approve"
   headers:
     - name: Content-Type
       value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
   body:
     type: json
     data: |-
       {
-        "approved_by": 5,
-        "notes": "Aprobado tras revisión"
+        "approved_by": 2,
+        "notes": ""
       }
   auth: inherit
 
 runtime:
   variables:
     - name: adjustment_id
-      value: "15"
+      value: "8"
 
 settings:
   encodeUrl: true

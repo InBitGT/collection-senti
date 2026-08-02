@@ -1,0 +1,7 @@
+info:
+  name: customer-service
+  type: folder
+  seq: 15
+
+request:
+  auth: inherit

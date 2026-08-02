@@ -1,0 +1,27 @@
+info:
+  name: POST create
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{url-customer}}/customer-service/api/customer-credit"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "customer_id": 3,
+        "has_credit": true,
+        "credit_limit": 500.00,
+        "payment_term_days": 30
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,26 @@
+info:
+  name: PUT update
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{url-customer}}/customer-service/api/customer-credit/1"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "has_credit": true,
+        "credit_limit": 1000.00,
+        "payment_term_days": 30
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

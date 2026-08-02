@@ -1,0 +1,49 @@
+info:
+  name: POST order/pos (mixto tarjeta + tarjeta)
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{url-payment}}/payment-client-service/api/order/pos"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "branch_id": 1,
+        "warehouse_id": 1,
+        "user_id": 5,
+        "cash_register_session_id": 1,
+        "channel": "pos",
+        "tax": 0,
+        "items": [
+          {
+            "product_id": 10,
+            "product_name": "Agua de coco",
+            "quantity": 1,
+            "unit_price": 500.00
+          }
+        ],
+        "payments": [
+          {
+            "payment_method_id": 1,
+            "amount": 200.00,
+            "reference": "VISA-1234"
+          },
+          {
+            "payment_method_id": 2,
+            "amount": 300.00,
+            "reference": "MC-5678"
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

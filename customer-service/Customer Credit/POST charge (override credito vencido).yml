@@ -1,0 +1,29 @@
+info:
+  name: POST charge (override credito vencido)
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{url-customer}}/customer-service/api/customer-credit/customer/3/charge"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "amount": 100.00,
+        "order_id": 45,
+        "user_id": 5,
+        "allow_override": true,
+        "override_authorized_by": 8,
+        "description": "Autorizado por supervisor"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,26 @@
+info:
+  name: POST adjustment (cambio de limite)
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: "{{url-customer}}/customer-service/api/customer-credit/customer/3/adjustment"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "new_limit": 700.00,
+        "user_id": 5,
+        "description": "Aumento de límite autorizado"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

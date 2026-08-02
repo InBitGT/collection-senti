@@ -1,0 +1,27 @@
+info:
+  name: POST charge (cargo normal)
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{url-customer}}/customer-service/api/customer-credit/customer/3/charge"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "amount": 100.00,
+        "order_id": 45,
+        "user_id": 5,
+        "description": "Cargo manual"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
