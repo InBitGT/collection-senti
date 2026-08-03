@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: "{{url-payment}}/payment-client-service/api/cash-register-session/open"
+  url: "{{url-payment}}payment-client-service/api/cash-register-session/open"
   headers:
     - name: Content-Type
       value: application/json
@@ -14,7 +14,7 @@ http:
     data: |-
       {
         "cash_register_id": 1,
-        "user_id": 5,
+        "user_id": 7,
         "opening_amount": 500.00
       }
   auth: inherit
