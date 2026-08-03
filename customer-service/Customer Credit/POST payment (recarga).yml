@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: "{{url-customer}}/customer-service/api/customer-credit/customer/3/payment"
+  url: "{{url-customer}}customer-service/api/customer-credit/customer/1/payment"
   headers:
     - name: Content-Type
       value: application/json

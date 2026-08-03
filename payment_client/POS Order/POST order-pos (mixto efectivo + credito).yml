@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: "{{url-payment}}/payment-client-service/api/order/pos"
+  url: "{{url-payment}}payment-client-service/api/order/pos"
   headers:
     - name: Content-Type
       value: application/json
@@ -16,8 +16,8 @@ http:
         "branch_id": 1,
         "warehouse_id": 1,
         "user_id": 5,
-        "cash_register_session_id": 1,
-        "customer_id": 3,
+        "cash_register_session_id": 4,
+        "customer_id": 1,
         "channel": "pos",
         "tax": 0,
         "items": [

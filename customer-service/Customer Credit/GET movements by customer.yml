@@ -1,11 +1,11 @@
 info:
-  name: GET movements
+  name: GET movements by customer
   type: http
   seq: 12
 
 http:
   method: GET
-  url: "{{url-customer}}/customer-service/api/customer-credit/customer/3/movements"
+  url: "{{url-customer}}customer-service/api/customer-credit/customer/movements"
   headers:
     - name: Content-Type
       value: application/json

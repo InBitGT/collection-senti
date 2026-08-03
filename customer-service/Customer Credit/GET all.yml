@@ -5,10 +5,14 @@ info:
 
 http:
   method: GET
-  url: "{{url-customer}}customer-service/api/customer-credit"
+  url: "{{url-customer}}customer-service/api/customer-credit?tenant_id=2"
   headers:
     - name: Content-Type
       value: application/json
+  params:
+    - name: tenant_id
+      value: "2"
+      type: query
   auth: inherit
 
 settings:
