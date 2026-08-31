@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{url-inventory}}/inventory-service/api/pos/products?warehouse_id=1&tenant_id=1&customer_type_id=3"
+  url: "{{url-nginx-prod}}/inventory-service/api/pos/products?warehouse_id=1&tenant_id=2&customer_type_id=3"
   headers:
     - name: Content-Type
       value: application/json
@@ -14,7 +14,7 @@ http:
       value: "1"
       type: query
     - name: tenant_id
-      value: "1"
+      value: "2"
       type: query
     - name: customer_type_id
       value: "3"
@@ -26,3 +26,4 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+  forwardAuthorizationHeader: true

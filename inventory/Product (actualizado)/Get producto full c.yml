@@ -1,0 +1,32 @@
+info:
+  name: Get producto full c
+  type: http
+  seq: 8
+
+http:
+  method: GET
+  url: "{{url-nginx-prod}}inventory-service/api/product/full?tenant_id=2&type=finished_product"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  params:
+    - name: tenant_id
+      value: "2"
+      type: query
+    - name: type
+      value: finished_product
+      type: query
+  body:
+    type: json
+    data: ""
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: unit_of_measure_id reemplaza al anterior unit_of_measure (string). Obligatorio en create

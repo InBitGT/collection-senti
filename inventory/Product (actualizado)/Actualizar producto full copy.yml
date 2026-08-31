@@ -1,0 +1,56 @@
+info:
+  name: Actualizar producto full copy
+  type: http
+  seq: 7
+
+http:
+  method: PUT
+  url: "{{url-inventory}}inventory-service/api/product/full/95"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Lápiz b1",
+        "price": {
+          "amount": 1.00,
+          "currency": "GTQ"
+        },
+        "conversions": [
+          {
+            "from_uom_id": 13,
+            "to_uom_id": 9,
+            "factor": 10,
+            "price_per_uom": {
+              "amount": 8.00,
+              "currency": "GTQ",
+              "wholesale_min_qty": 5,
+              "wholesale_amount": 7.50
+            }
+          }
+        ],
+        "customer_type_prices": [
+          {
+            "customer_type_id": 2,
+            "amount": 0.85,
+            "currency": "GTQ"
+          }
+        ],
+        "wholesale_rule": {
+          "min_quantity": 10,
+          "discount_percentage": 10
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: unit_of_measure_id reemplaza al anterior unit_of_measure (string). Obligatorio en create

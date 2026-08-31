@@ -5,10 +5,16 @@ info:
 
 http:
   method: GET
-  url: "{{url-payment-client}}payment-client-service/api/order?branch_id=1"
+  url: "{{url-payment-client}}payment-client-service/api/order?branch_id=1&session_status=open&order_status=completed"
   params:
     - name: branch_id
       value: "1"
+      type: query
+    - name: session_status
+      value: open
+      type: query
+    - name: order_status
+      value: completed
       type: query
   auth: inherit
 

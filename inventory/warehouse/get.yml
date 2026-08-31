@@ -5,12 +5,14 @@ info:
 
 http:
   method: GET
-  url: "{{url-inventory}}inventory-service/api/warehouse?tenant_id=2"
+  url: "{{url-nginx-prod}}inventory-service/api/warehouse?tenant_id=5"
   params:
     - name: tenant_id
-      value: "2"
+      value: "5"
       type: query
-  auth: inherit
+  auth:
+    type: bearer
+    token: "{{access_token}}"
 
 settings:
   encodeUrl: true

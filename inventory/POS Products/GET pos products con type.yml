@@ -5,19 +5,21 @@ info:
 
 http:
   method: GET
-  url: "{{url-inventory}}inventory-service/api/pos/products?warehouse_id=1&tenant_id=1&type=finished_product,ingredient"
+  url: "{{url-nginx}}inventory-service/api/pos/products?warehouse_id=10&tenant_id=10&type=finished_product"
   headers:
     - name: Content-Type
       value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
   params:
     - name: warehouse_id
-      value: "1"
+      value: "10"
       type: query
     - name: tenant_id
-      value: "1"
+      value: "10"
       type: query
     - name: type
-      value: finished_product,ingredient
+      value: finished_product
       type: query
     - name: type
       value: ingredient
@@ -30,3 +32,4 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+  forwardAuthorizationHeader: true

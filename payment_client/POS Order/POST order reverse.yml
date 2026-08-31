@@ -1,0 +1,29 @@
+info:
+  name: POST order reverse
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: "{{url-payment}}/payment-client-service/api/order/:id/reverse"
+  headers:
+    - name: Content-Type
+      value: application/json
+  params:
+    - name: id
+      value: "34"
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "reversed_by": 5,
+        "reason": "producto incorrecto"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

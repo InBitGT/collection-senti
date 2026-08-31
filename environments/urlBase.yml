@@ -2,46 +2,31 @@ name: urlBase
 variables:
   - name: urlLocal-user
     value: http://localhost:8084/
-    description: ""
   - name: urlDev
     value: https://dev.inbit.space/
-    description: ""
   - name: url-module
     value: http://localhost:8085/module-service/api/
-    description: ""
   - name: local
     value: "http://localhost:"
-    description: ""
   - name: url-payment
     value: http://localhost:8089/
-    description: ""
   - name: url-auth
     value: http://localhost:8083/
-    description: ""
   - name: url-nginx
     value: https://dev.inbit.space/
-    description: ""
   - name: url-inventory
     value: http://localhost:8087/
-    description: ""
   - name: url-menu
     value: http://localhost:8088/
-    description: ""
   - name: url-payment-client
     value: http://localhost:8089/
-    description: ""
   - name: url-nginx-prod
     value: https://api.inbit.space/
-    description: ""
   - name: base_url
-    value: http://localhost:8087/inventory-service/api
-    description: ""
+    value: ""
   - name: access_token
-    value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjIsInRlbmFudF9pZCI6MiwidGVuYW50X25hbWUiOiJTZW50aSIsImVtYWlsIjoic21lamlhQGdtYWlsLmNvbSIsInVzZXJuYW1lIjoic21lamlhIiwicm9sZV9pZCI6MSwicm9sZV9uYW1lIjoiQWRtaW5pc3RyYXRpdm8iLCJicmFuY2hlcyI6W3siYnJhbmNoX2lkIjoyLCJicmFuY2hfbmFtZSI6IlN1Y3Vyc2FsIENlbnRyYWwiLCJ3YXJlaG91c2VzIjpbeyJ3YXJlaG91c2VfaWQiOjcsIndhcmVob3VzZV9uYW1lIjoiQm9kZWdhIENlbnRyYWwifV19LHsiYnJhbmNoX2lkIjozLCJicmFuY2hfbmFtZSI6IlN1Y3Vyc2FsIDIiLCJ3YXJlaG91c2VzIjpbeyJ3YXJlaG91c2VfaWQiOjQsIndhcmVob3VzZV9uYW1lIjoiQm9kZWdhIENlbnRyYWwifV19XSwiZXhwIjoxNzg1NzgwNzc3LCJpYXQiOjE3ODU2OTQzNzd9.Lu3exRgLndcv2g--wJinzJ7tzJicZF1VjvuH2uzkPG0
-    description: ""
+    value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjIsInRlbmFudF9pZCI6MiwidGVuYW50X25hbWUiOiJTZW50aSIsImVtYWlsIjoic21lamlhQGdtYWlsLmNvbSIsInVzZXJuYW1lIjoic21lamlhIiwicm9sZV9pZCI6MSwicm9sZV9uYW1lIjoiQWRtaW5pc3RyYXRpdm8iLCJicmFuY2hlcyI6W3siYnJhbmNoX2lkIjoyLCJicmFuY2hfbmFtZSI6IlN1Y3Vyc2FsIENlbnRyYWwiLCJ3YXJlaG91c2VzIjpbeyJ3YXJlaG91c2VfaWQiOjcsIndhcmVob3VzZV9uYW1lIjoiQm9kZWdhIENlbnRyYWwifV19LHsiYnJhbmNoX2lkIjozLCJicmFuY2hfbmFtZSI6IlN1Y3Vyc2FsIDIiLCJ3YXJlaG91c2VzIjpbeyJ3YXJlaG91c2VfaWQiOjQsIndhcmVob3VzZV9uYW1lIjoiQm9kZWdhIENlbnRyYWwifV19XSwiZXhwIjoxNzg3ODA1NzE0LCJpYXQiOjE3ODc3MTkzMTR9.2djzjvxM32o1EUuYtmpjjEQ_Bimj2uq1dcX_bkf3c4I
   - name: refresh_token
-    value: 8eb27450d40f4e3c2c3215fcf2dc8d9fe53bfc1b678085ce2490163e843430f2
-    description: ""
+    value: 347c65a693095112cb3f6b02532b90ad1931aa030b2a96f9da610528e2df3cdb
   - name: url-customer
     value: http://localhost:8090/
-    description: ""

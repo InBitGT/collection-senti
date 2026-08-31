@@ -5,13 +5,15 @@ info:
 
 http:
   method: GET
-  url: "{{url-payment}}payment-client-service/api/cash-register?tenant_id=1&warehouse_id=1"
+  url: "{{url-nginx-prod}}payment-client-service/api/cash-register?tenant_id=2&warehouse_id=1"
   headers:
     - name: Content-Type
       value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
   params:
     - name: tenant_id
-      value: "1"
+      value: "2"
       type: query
     - name: warehouse_id
       value: "1"

@@ -5,14 +5,21 @@ info:
 
 http:
   method: GET
-  url: "{{url-inventory}}inventory-service/api/inventory-stock/summary?tenant_id=1&type=ingredient"
+  url: "{{url-nginx-prod}}inventory-service/api/inventory-stock/summary?tenant_id=1&warehouse_id=1"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
   params:
     - name: tenant_id
       value: "1"
       type: query
-    - name: type
-      value: ingredient
+    - name: warehouse_id
+      value: "1"
       type: query
+    - name: type
+      value: product_finished
+      type: query
+      disabled: true
   auth: inherit
 
 settings:

@@ -5,10 +5,12 @@ info:
 
 http:
   method: GET
-  url: "{{url-payment}}/payment-client-service/api/cash-register-session?cash_register_id=1&session_status=open"
+  url: "{{url-nginx-prod}}payment-client-service/api/cash-register-session?cash_register_id=1&session_status=open"
   headers:
     - name: Content-Type
       value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
   params:
     - name: cash_register_id
       value: "1"

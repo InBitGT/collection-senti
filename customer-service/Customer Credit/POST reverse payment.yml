@@ -1,0 +1,27 @@
+info:
+  name: POST reverse payment
+  type: http
+  seq: 14
+
+http:
+  method: POST
+  url: "{{url-customer}}customer-service/api/customer-credit/customer/3/reverse-payment"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "amount": 100.00,
+        "user_id": 22,
+        "description": "Corrección de abono ingresado por error"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

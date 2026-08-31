@@ -5,13 +5,22 @@ info:
 
 http:
   method: POST
-  url: "{{url-nginx-prod}}auth-service/api/auth/login"
+  url: "{{url-nginx}}auth-service/api/auth/login"
+  headers:
+    - name: Origin
+      value: http://tauri.localhost
+      disabled: true
+    - name: Origin
+      value: tauri://localhost
+    - name: Origin
+      value: http://localhost:8081
+      disabled: true
   body:
     type: json
     data: |-
       {
-        "email": "smejia@gmail.com",
-        "password": "Test123"
+        "email": "inbitgt@gmail.com",
+        "password": "914b120GT"
       }
   auth: inherit
 
@@ -36,3 +45,4 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+  forwardAuthorizationHeader: true

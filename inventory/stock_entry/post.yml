@@ -10,24 +10,36 @@ http:
     type: json
     data: |-
       {
-        "tenant_id": 1,
-        "warehouse_id": 1,
-        "supplier_id": 1,
-        "user_id": 1,
-        "document_number": "FAC-004",
-        "document_date": "2026-04-04",
-        "entry_status": "confirmed",
-        "notes": "Ingreso mixto con productos con y sin lote",
+        "tenant_id": 2,
+        "warehouse_id": 7,
+        "supplier_id": 6,
+        "user_id": 2,
+        "document_number": "FAC-LIB-2026-050",
+        "document_date": "2026-08-27",
+        "entry_status": "completed",
+        "notes": "Ingreso con actualización de precio de venta",
         "items": [
           {
-            "product_id": 10,
+            "product_id": 100,
             "quantity": 100,
-            "unit": "unit",
-            "unit_cost": 5.5,
-            "subtotal": 55,
-            "expiration_date": "2026-12-31",
-            "batch_number": "LOTE-P6-003",
-            "notes": "Producto con lote"
+            "unit": "Unidad",
+            "unit_cost": 0.9,
+            "subtotal": 90.0,
+            "expiration_date": null,
+            "batch_number": null,
+            "notes": "Costo subió, se actualiza precio de venta",
+            "new_sale_price": 7.25
+          },
+          {
+            "product_id": 101,
+            "quantity": 50,
+            "unit": "Unidad",
+            "unit_cost": 1.5,
+            "subtotal": 75.0,
+            "expiration_date": null,
+            "batch_number": null,
+            "notes": null,
+            "new_sale_price": null
           }
         ]
       }
@@ -38,3 +50,4 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+  forwardAuthorizationHeader: true

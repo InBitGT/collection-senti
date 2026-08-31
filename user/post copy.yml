@@ -5,46 +5,45 @@ info:
 
 http:
   method: POST
-  url: "{{urlLocal-user}}user-service/api/user"
+  url: "{{url-nginx}}user-service/api/user"
   body:
     type: json
     data: |-
       {
-          "tenant": {
-              "code": "{{$randomCompanySuffix}}",
-              "name": "{{$randomCompanyName}}",
-              "picture": "https://picture.com/picture.png",
-              "nit": "123456789",
-              "phone": "+1234567890",
-              "email": "senti8@email.com"
-          },
-          "user": {
-              "username": "{{$randomUserName}}",
-              "email": "{{$randomEmail}}",
-              "password": "password123",
-              "phone": "+1234567890",
-              "first_name": "gera",
-              "last_name": "Test"
-          },
-          "address": {
-              "line1": "123 Main St",
-              "line2": "Apt 4B",
-              "city": "New York",
-              "state": "NY",
-              "country": "US",
-              "postal_code": "10001"
-          },
-          "branch": {
-              "name": "Main Branch",
-              "description": "Main branch description",
-              "tenant_id": 1
-          },
-          "suscription": {
-              "plan_id": 4,
-              "started_at": "2026-03-11T00:00:00Z",
-              "renew_at": "2026-04-11T00:00:00Z",
-              "end_at": "2027-03-11T00:00:00Z"
-          }
+        "tenant": {
+          "code": "Diana-s",
+          "name": "Diana's S.A.",
+          "picture": "https://picture.com/picture.png",
+          "nit": "987654321",
+          "phone": "+50241209427",
+          "email": "amejia@gmail.com"
+        },
+        "user": {
+          "username": "amejia",
+          "email": "amejia@gmail.com",
+          "password": "Test123",
+          "phone": "+50241209427",
+          "first_name": "Amanda",
+          "last_name": "Mejia"
+        },
+        "address": {
+          "line1": "Zona 10",
+          "line2": "Local 1",
+          "city": "Guatemala",
+          "state": "Guatemala",
+          "country": "GT",
+          "postal_code": "01001"
+        },
+        "branch": {
+          "name": "Diana's",
+          "description": "Sucursal principal Diana's"
+        },
+        "suscription": {
+          "plan_id": 1,
+          "started_at": "2026-08-08T00:00:00Z",
+          "renew_at": "2026-09-08T00:00:00Z",
+          "end_at": "2027-08-08T00:00:00Z"
+        }
       }
   auth: inherit
 
@@ -53,3 +52,4 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+  forwardAuthorizationHeader: true

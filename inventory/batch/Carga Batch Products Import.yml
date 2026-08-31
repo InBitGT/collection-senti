@@ -1,0 +1,43 @@
+info:
+  name: Carga Batch Products Import
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{url-nginx-prod}}inventory-service/api/product/batch/import?tenant_id=4&auto_create_categories=false&auto_create_uoms=false&on_duplicate_sku=error"
+  headers:
+    - name: Content-Type
+      value: multipart/form-data
+    - name: Authorization
+      value: Bearer {{access_token}}
+  params:
+    - name: tenant_id
+      value: "4"
+      type: query
+    - name: auto_create_categories
+      value: "false"
+      type: query
+    - name: auto_create_uoms
+      value: "false"
+      type: query
+    - name: on_duplicate_sku
+      value: error
+      type: query
+  body:
+    type: multipart-form
+    data:
+      - name: file
+        type: file
+        value:
+          - C:\Users\geras\Downloads\medicina_productos_batch.xlsx
+        contentType: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: unit_of_measure_id reemplaza al anterior unit_of_measure (string). Obligatorio en create

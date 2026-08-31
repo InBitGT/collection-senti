@@ -1,0 +1,38 @@
+info:
+  name: Carga Batch Entry Stock Import
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{url-nginx-prod}}inventory-service/api/stock-entry/batch/import?tenant_id=4&user_id=7"
+  headers:
+    - name: Content-Type
+      value: multipart/form-data
+    - name: Authorization
+      value: Bearer {{access_token}}
+  params:
+    - name: tenant_id
+      value: "4"
+      type: query
+    - name: user_id
+      value: "7"
+      type: query
+  body:
+    type: multipart-form
+    data:
+      - name: file
+        type: file
+        value:
+          - C:\Users\geras\Downloads\libreria_stock_entry.xlsx
+        contentType: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: unit_of_measure_id reemplaza al anterior unit_of_measure (string). Obligatorio en create

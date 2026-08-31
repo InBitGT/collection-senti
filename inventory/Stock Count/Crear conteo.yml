@@ -5,15 +5,17 @@ info:
 
 http:
   method: POST
-  url: "{{base_url}}/stock-count"
+  url: "{{url-nginx-prod}}inventory-service/api/stock-count"
   headers:
     - name: Content-Type
       value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
   body:
     type: json
     data: |-
       {
-        "tenant_id": 1,
+        "tenant_id": 2,
         "warehouse_id": 1,
         "user_id": 5,
         "scope_notes": "Papelería zona A",
@@ -36,5 +38,6 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+  forwardAuthorizationHeader: true
 
 docs: "Crea un conteo programado. Estado inicial: scheduled"

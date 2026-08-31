@@ -5,13 +5,15 @@ info:
 
 http:
   method: GET
-  url: "{{base_url}}/stock-adjustment?tenant_id=1"
+  url: "{{url-nginx-prod}}inventory-service/api/stock-adjustment?tenant_id=2"
   headers:
     - name: Content-Type
       value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
   params:
     - name: tenant_id
-      value: "1"
+      value: "2"
       type: query
     - name: warehouse_id
       value: ""
@@ -32,5 +34,6 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+  forwardAuthorizationHeader: true
 
 docs: "Filtros: tenant_id, warehouse_id, adjustment_status (pending_approval|approved|rejected), stock_count_id"

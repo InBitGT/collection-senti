@@ -5,30 +5,31 @@ info:
 
 http:
   method: POST
-  url: "{{base_url}}/stock-adjustment"
+  url: "{{url-nginx-prod}}inventory-service/api/stock-adjustment"
   headers:
     - name: Content-Type
       value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
   body:
     type: json
     data: |-
       {
-        "tenant_id": 1,
+        "tenant_id": 2,
         "warehouse_id": 1,
-        "requested_by": 2,
-        "stock_count_id": 1,
+        "requested_by": 5,
+        "stock_count_id": 11,
         "notes": "Diferencia encontrada en conteo del 01/07",
         "items": [
           {
             "product_id": 6,
-            "stock_count_item_id": 24,
-            "qty_difference": 2
+            "stock_count_item_id": 15,
+            "qty_difference": 56
           },
           {
             "product_id": 7,
-            "batch_id": 3,
-            "stock_count_item_id": 25,
-            "qty_difference": 2
+            "stock_count_item_id": 16,
+            "qty_difference": 6
           }
         ]
       }
@@ -39,5 +40,6 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+  forwardAuthorizationHeader: true
 
 docs: "qty_difference negativo = hay menos stock del esperado. positivo = hay más. Estado inicial: pending_approval"

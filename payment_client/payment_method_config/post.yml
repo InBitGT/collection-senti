@@ -5,15 +5,18 @@ info:
 
 http:
   method: POST
-  url: "{{url-payment-client}}payment-client-service/api/payment-method-config"
+  url: "{{url-nginx-prod}}payment-client-service/api/payment-method-config"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
   body:
     type: json
     data: |-
       {
-        "tenant_id": 1,
-        "method": "card",
+        "tenant_id": 2,
+        "method": "Efectivo",
         "enabled": true,
-        "display_order": 2
+        "display_order": 1
       }
   auth: inherit
 

@@ -5,10 +5,12 @@ info:
 
 http:
   method: GET
-  url: "{{url-inventory}}inventory-service/api/product/full/10"
+  url: "{{url-inventory}}inventory-service/api/product/full/3"
   headers:
     - name: Content-Type
       value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
   body:
     type: json
     data: ""
