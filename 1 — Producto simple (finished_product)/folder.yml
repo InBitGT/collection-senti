@@ -1,0 +1,7 @@
+info:
+  name: 1 — Producto simple (finished_product)
+  type: folder
+  seq: 16
+
+request:
+  auth: inherit

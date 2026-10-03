@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{url-nginx-prod}}payment-client-service/api/cash-register-session?cash_register_id=1&session_status=open"
+  url: "{{url-payment}}payment-client-service/api/cash-register-session?cash_register_id=4&session_status=open"
   headers:
     - name: Content-Type
       value: application/json
@@ -13,7 +13,7 @@ http:
       value: Bearer {{access_token}}
   params:
     - name: cash_register_id
-      value: "1"
+      value: "4"
       type: query
     - name: session_status
       value: open
@@ -25,3 +25,4 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+  forwardAuthorizationHeader: true

@@ -5,17 +5,19 @@ info:
 
 http:
   method: POST
-  url: "{{base_url}}/unit-of-measure"
+  url: "{{url-nginx-prod}}inventory-service/api/unit-of-measure"
   headers:
     - name: Content-Type
       value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
   body:
     type: json
     data: |-
       {
         "tenant_id": 1,
-        "name": "Litro",
-        "code": "L",
+        "name": "Medio Ciento",
+        "code": "MC",
         "uom_type": "volume"
       }
   auth: inherit

@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{url-nginx}}/stock-adjustment/{{adjustment_id}}"
+  url: "{{url-nginx-prod}}/stock-adjustment/{{adjustment_id}}"
   headers:
     - name: Content-Type
       value: application/json
@@ -14,12 +14,13 @@ http:
 runtime:
   variables:
     - name: adjustment_id
-      value: "8"
+      value: "33"
 
 settings:
   encodeUrl: true
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+  forwardAuthorizationHeader: true
 
 docs: Incluye items con product, batch y stock_count_item precargados

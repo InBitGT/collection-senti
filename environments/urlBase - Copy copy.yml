@@ -1,0 +1,32 @@
+name: urlBase - Copy copy
+variables:
+  - name: urlLocal-user
+    value: http://localhost:8084/
+  - name: urlDev
+    value: https://dev.inbit.space/
+  - name: url-module
+    value: http://localhost:8085/module-service/api/
+  - name: local
+    value: "http://localhost:"
+  - name: url-payment
+    value: http://localhost:8089/
+  - name: url-auth
+    value: http://localhost:8083/
+  - name: url-nginx
+    value: https://dev.inbit.space/
+  - name: url-inventory
+    value: http://localhost:8087/
+  - name: url-menu
+    value: http://localhost:8088/
+  - name: url-payment-client
+    value: http://localhost:8089/
+  - name: url-nginx-prod
+    value: https://api.inbit.space/
+  - name: base_url
+    value: ""
+  - name: access_token
+    value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjIsInRlbmFudF9pZCI6MiwidGVuYW50X25hbWUiOiJJbmJpdCIsImVtYWlsIjoiaW5iaXRndEBnbWFpbC5jb20iLCJ1c2VybmFtZSI6ImluYml0Iiwicm9sZV9pZCI6MSwicm9sZV9uYW1lIjoiQWRtaW5pc3RyYXRpdm8iLCJicmFuY2hlcyI6W3siYnJhbmNoX2lkIjoyLCJicmFuY2hfbmFtZSI6IlN1Y3Vyc2FsIENlbnRyYWwiLCJ3YXJlaG91c2VzIjpbeyJ3YXJlaG91c2VfaWQiOjEsIndhcmVob3VzZV9uYW1lIjoiQm9kZWdhIENlbnRyYWwgU2VudGkifSx7IndhcmVob3VzZV9pZCI6Miwid2FyZWhvdXNlX25hbWUiOiJCb2RlZ2EgZXh0ZXJuYSJ9XX1dLCJleHAiOjE3ODk4NjI0MzUsImlhdCI6MTc4OTc3NjAzNX0.AzfmX2bNr9sevZx8ygoie2T9OxJWUmpCs7KGlTkLqiA
+  - name: refresh_token
+    value: f79d59e3c456eae9b62f73626f1e55b8fc21723f53ee96a7d50da386dc0f6cd3
+  - name: url-customer
+    value: http://localhost:8090/

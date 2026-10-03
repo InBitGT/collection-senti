@@ -1,0 +1,33 @@
+info:
+  name: post copy copy
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{url-nginx-prod}}user-service/api/user"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 4,
+        "username": "YULY",
+        "email": "eduardodelcidve@gmail.com",
+        "password": "LibVent123$",
+        "phone": "43658228",
+        "first_name": "YULIANA",
+        "last_name": "LOPEZ",
+        "address_id": 8,
+        "role_id": 2
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

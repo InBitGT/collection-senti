@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{url-nginx-prod}}payment-client-service/api/cash-register?tenant_id=2&warehouse_id=1"
+  url: "{{url-payment-client}}payment-client-service/api/cash-register?tenant_id=8&warehouse_id=9"
   headers:
     - name: Content-Type
       value: application/json
@@ -13,10 +13,10 @@ http:
       value: Bearer {{access_token}}
   params:
     - name: tenant_id
-      value: "2"
+      value: "8"
       type: query
     - name: warehouse_id
-      value: "1"
+      value: "9"
       type: query
   auth: inherit
 
@@ -25,3 +25,4 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+  forwardAuthorizationHeader: true

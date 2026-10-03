@@ -5,17 +5,12 @@ info:
 
 http:
   method: GET
-  url: "{{base_url}}/uom-conversion"
+  url: "{{url-nginx-prod}}inventory-service/api/uom-conversion"
   headers:
     - name: Content-Type
       value: application/json
-  params:
-    - name: from_uom_id
-      value: ""
-      type: query
-    - name: to_uom_id
-      value: ""
-      type: query
+    - name: Authorization
+      value: Bearer {{access_token}}
   auth: inherit
 
 settings:

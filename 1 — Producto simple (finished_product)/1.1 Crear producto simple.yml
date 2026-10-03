@@ -1,0 +1,32 @@
+info:
+  name: 1.1 Crear producto simple
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/product"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "category_id": {{category_id}},
+        "name": "Agua de coco",
+        "sku": "PROD-001",
+        "type": "finished_product",
+        "unit_of_measure_id": {{unit_of_measure_id}},
+        "availability_status": "available"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: Copia el 'id' del response a producto_simple_id.

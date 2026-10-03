@@ -1,0 +1,26 @@
+info:
+  name: getbytenant pagineo
+  type: http
+  seq: 10
+
+http:
+  method: GET
+  url: "{{url-inventory}}inventory-service/api/inventory-movement?tenant_id=8&page=1&page_size=10"
+  params:
+    - name: tenant_id
+      value: "8"
+      type: query
+    - name: page
+      value: "1"
+      type: query
+    - name: page_size
+      value: "10"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

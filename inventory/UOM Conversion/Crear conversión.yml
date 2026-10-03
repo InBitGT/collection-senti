@@ -5,17 +5,19 @@ info:
 
 http:
   method: POST
-  url: "{{base_url}}/uom-conversion"
+  url: "{{url-nginx-prod}}inventory-service/api/uom-conversion"
   headers:
     - name: Content-Type
       value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
   body:
     type: json
     data: |-
       {
-        "from_uom_id": 19,
-        "to_uom_id": 17,
-        "factor": 1000
+        "from_uom_id": 21,
+        "to_uom_id": 1,
+        "factor": 50
       }
   auth: inherit
 

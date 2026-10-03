@@ -23,7 +23,7 @@ http:
 runtime:
   variables:
     - name: adjustment_id
-      value: "10"
+      value: "2"
 
 settings:
   encodeUrl: true

@@ -1,0 +1,33 @@
+info:
+  name: 1.2 Dar stock (stock-entry)
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/stock-entry"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "warehouse_id": {{warehouse_id}},
+        "supplier_id": {{supplier_id}},
+        "user_id": {{user_id}},
+        "document_number": "FAC-TEST-001",
+        "document_date": "{{document_date}}",
+        "entry_status": "confirmed",
+        "items": [
+          { "product_id": {{producto_simple_id}}, "quantity": 50, "unit": "unidad", "unit_cost": 5.50 }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
