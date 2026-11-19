@@ -1,0 +1,26 @@
+info:
+  name: "15.33 Error - cambiar type de un empaque en venta (500)"
+  type: http
+  seq: 34
+
+http:
+  method: PUT
+  url: "{{url-inventory}}inventory-service/api/product/{{bolsa_precio_id}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "type": "ingredient"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Con la bandera en true, cambiarle el type a ingredient: available_at_checkout solo aplica a productos type 'packaging'. No cambia nada."

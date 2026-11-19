@@ -1,0 +1,38 @@
+info:
+  name: 40 B8 Recibir el retorno en el origen (200)
+  type: http
+  seq: 40
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/stock-transfer/{{return_transfer_id}}/receive"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  body:
+    type: json
+    data: |-
+      {
+        "user_id": {{user_id}},
+        "notes": "Regresaron las 2 cajas dañadas",
+        "items": [
+          { "item_id": {{return_item_id}}, "qty_accepted": 2, "qty_rejected": 0 }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: user_id
+      value: "22"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Esperado status received. La bodega origen sube 2 (lo rechazado regresa a su stock)."

@@ -1,0 +1,26 @@
+info:
+  name: "14.17 Bar inicia su comanda (pending → preparing)"
+  type: http
+  seq: 41
+
+http:
+  method: PUT
+  url: "{{url-payment-client}}payment-client-service/api/kitchen-ticket/{{bar_ticket_id}}/status"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "ticket_status": "preparing"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "200. kitchen_ticket_updated llega a WS-A y WS-C, NO a WS-B. Cocina y General siguen en pending."

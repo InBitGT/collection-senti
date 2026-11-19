@@ -1,0 +1,27 @@
+info:
+  name: "put"
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{url-payment-client}}payment-client-service/api/prep-station-product/1"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "prep_station_id": 2,
+        "status": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Campos opcionales: prep_station_id, product_id, status (false = desactivar)."

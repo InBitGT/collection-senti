@@ -1,0 +1,33 @@
+info:
+  name: 50 Detalle con movimientos de kárdex (200)
+  type: http
+  seq: 50
+
+http:
+  method: GET
+  url: "{{url-inventory}}inventory-service/api/stock-transfer/{{b_transfer_id}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const body = res.getBody();
+        if (body && body.data && body.data.destination && body.data.destination.branch) {
+          bru.setVar("destination_branch_id", body.data.destination.branch.id);
+          console.log("destination_branch_id =", body.data.destination.branch.id);
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Traslado B (del paso anterior). Debe traer movements: transfer_out (origen, 10), transfer_in (destino, 7) y transfer_loss (destino, 1), con nombre de bodega y usuario. Guarda destination_branch_id para el 51."

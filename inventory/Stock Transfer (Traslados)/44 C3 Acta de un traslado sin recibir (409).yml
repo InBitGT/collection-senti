@@ -1,0 +1,21 @@
+info:
+  name: 44 C3 Acta de un traslado sin recibir (409)
+  type: http
+  seq: 44
+
+http:
+  method: GET
+  url: "{{url-inventory}}inventory-service/api/stock-transfer/{{c_transfer_id}}/reception"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

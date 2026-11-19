@@ -1,0 +1,23 @@
+info:
+  name: Error - sin tenant_id (400)
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: "{{url-report}}report-service/api/report/products-without-sales?days=30"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+  params:
+    - name: days
+      value: "30"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

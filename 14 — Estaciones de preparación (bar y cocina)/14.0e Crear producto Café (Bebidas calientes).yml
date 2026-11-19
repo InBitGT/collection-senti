@@ -1,0 +1,83 @@
+info:
+  name: 14.0e Café americano — receta + variantes (Bebidas calientes → hereda Bar)
+  type: http
+  seq: 15
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/product/full"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "category_id": {{cat_calientes_id}},
+        "name": "Café americano",
+        "sku": "CAF-{{sfx}}",
+        "type": "recipe",
+        "unit_of_measure_id": {{unit_of_measure_id}},
+        "availability_status": "available",
+        "price": {
+          "amount": 20.00,
+          "currency": "GTQ"
+        },
+        "product_modifier_ids": [ {{azucar_modifier_id}}
+        ],
+        "variants": [
+          {
+            "name": "Pequeño",
+            "price_adjustment": 0,
+            "adjustment_type": "fixed"
+          },
+          {
+            "name": "Grande",
+            "price_adjustment": 5.00,
+            "adjustment_type": "fixed"
+          }
+        ],
+        "recipe": {
+          "name": "Receta Café americano",
+          "ingredients": [
+            {
+              "ingredient_id": {{cafe_molido_id}},
+              "quantity": 1,
+              "waste_factor": 0
+            },
+            {
+              "ingredient_id": {{cafe_molido_id}},
+              "quantity": 1,
+              "waste_factor": 0,
+              "variant_name": "Grande"
+            },
+            {
+              "ingredient_id": {{azucar_id}},
+              "quantity": 1,
+              "waste_factor": 0
+            }
+          ]
+        }
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = res.getBody().data || {};
+        bru.setVar("cafe_product_id", d.product_id);
+        const vs = d.variants || [];
+        const g = vs.find(v => v.name === "Grande");
+        const p = vs.find(v => v.name === "Pequeño");
+        if (g) bru.setVar("cafe_var_grande_id", g.id);
+        if (p) bru.setVar("cafe_var_pequeno_id", p.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Receta con línea general (1 café + 1 azúcar) y línea solo para Grande (+1 café). Variante obligatoria al vender. Su categoría Bebidas calientes no tiene estación: hereda Bar del padre."

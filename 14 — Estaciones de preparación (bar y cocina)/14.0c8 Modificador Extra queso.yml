@@ -1,0 +1,48 @@
+info:
+  name: "14.0c8 Modificador Extra queso (is_modifier)"
+  type: http
+  seq: 12
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/product"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "category_id": {{cat_insumos_id}},
+        "name": "Extra queso",
+        "sku": "MOD-QUE-{{sfx}}",
+        "type": "ingredient",
+        "unit_of_measure_id": {{unit_of_measure_id}},
+        "availability_status": "available",
+        "is_modifier": true,
+        "modifier_name": "Extra queso",
+        "modifier_quantity": 1,
+        "modifier_min_selection": 0,
+        "modifier_max_selection": 2,
+        "modifier_price_adjustment": 5.00,
+        "modifier_is_default": false,
+        "modifier_type": "extra"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = res.getBody().data || {};
+        bru.setVar("queso_product_id", d.product_id);
+        bru.setVar("queso_modifier_id", d.product_modifier_id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Crea el producto y su product_modifier en menu-service. product_modifier_id se usa en product_modifier_ids de la hamburguesa; product_id (queso_product_id) se manda en la venta en modifier_product_ids."

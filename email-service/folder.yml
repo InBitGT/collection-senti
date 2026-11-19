@@ -1,0 +1,7 @@
+info:
+  name: email-service
+  type: folder
+  seq: 31
+
+request:
+  auth: inherit

@@ -1,0 +1,35 @@
+info:
+  name: 1. post — crear estación Postres (vacía)
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{url-payment-client}}payment-client-service/api/prep-station/full"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "name": "Postres",
+        "code": "postres-{{sfx}}",
+        "category_ids": [],
+        "product_ids": [1, 5]
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: bru.setVar("station_full_id", res.getBody().data.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "PASO 1. Crea la estación Postres sin categorías (category_ids y product_ids también pueden traer IDs para asignar de una vez). Guarda station_full_id. Siguiente: inventory/category_full → 2. post."

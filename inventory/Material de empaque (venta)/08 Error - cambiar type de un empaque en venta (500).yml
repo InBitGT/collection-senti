@@ -1,0 +1,28 @@
+info:
+  name: 08 Error - cambiar type de un empaque en venta (500)
+  type: http
+  seq: 8
+
+http:
+  method: PUT
+  url: "{{url-inventory}}inventory-service/api/product/{{packaging_product_id}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  body:
+    type: json
+    data: |-
+      {
+        "type": "ingredient"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Con el empaque en venta (corre antes el 07), cambiarle el type a algo que no es packaging responde 500: available_at_checkout solo aplica a productos type packaging. No cambia nada."

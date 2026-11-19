@@ -1,0 +1,109 @@
+info:
+  name: 15 - Vista previa con todos los bloques (factura)
+  type: http
+  seq: 15
+
+http:
+  method: POST
+  url: "{{url-email}}email-service/api/email/preview"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "subject": "Tu factura",
+        "preheader": "Gracias por tu compra en Librería El Estudiante.",
+        "attachments": [
+          {
+            "file_name": "factura-A-1234.pdf"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "heading",
+            "fields": {
+              "eyebrow": "Librería El Estudiante",
+              "title": "Tu factura",
+              "subtitle": "Serie A · No. 1234"
+            }
+          },
+          {
+            "type": "text",
+            "fields": {
+              "text": "Gracias por tu compra. Total: **Q 150.00**"
+            }
+          },
+          {
+            "type": "details",
+            "fields": {
+              "title": "Resumen"
+            },
+            "rows": [
+              [
+                "Subtotal",
+                "Q 133.93"
+              ],
+              [
+                "IVA",
+                "Q 16.07"
+              ],
+              [
+                "Total",
+                "Q 150.00"
+              ]
+            ]
+          },
+          {
+            "type": "box",
+            "fields": {
+              "icon": "info",
+              "text": "Guarda este correo como comprobante de tu compra."
+            }
+          },
+          {
+            "type": "attachment_notice",
+            "fields": {
+              "icon": "invoice",
+              "text": "Factura electrónica (PDF) adjunta al final de este correo"
+            }
+          },
+          {
+            "type": "divider"
+          },
+          {
+            "type": "text",
+            "fields": {
+              "text": "¿Tienes dudas? Visítanos en senti.inbit.space",
+              "align": "center"
+            }
+          },
+          {
+            "type": "spacer",
+            "fields": {
+              "size": "sm"
+            }
+          },
+          {
+            "type": "button",
+            "fields": {
+              "label": "Ver en Senti",
+              "url": "https://senti.inbit.space/",
+              "style": "outline"
+            }
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Ejemplo con todos los bloques: heading, text, details (tabla de 2 columnas), box con ícono, attachment_notice con otro ícono y texto, divider, spacer y botón outline."

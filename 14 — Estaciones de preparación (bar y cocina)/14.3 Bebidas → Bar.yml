@@ -1,0 +1,33 @@
+info:
+  name: "14.3 Asignar categoría Bebidas a Bar"
+  type: http
+  seq: 27
+
+http:
+  method: POST
+  url: "{{url-payment-client}}payment-client-service/api/prep-station-category"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "prep_station_id": {{bar_station_id}},
+        "category_id": {{cat_bebidas_id}}
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setVar("psc_bebidas_id", res.getBody().data.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "201 con prep_station_name 'Bar' y category_name. Solo se asigna el padre: la subcategoría hereda."

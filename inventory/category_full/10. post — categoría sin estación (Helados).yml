@@ -1,0 +1,36 @@
+info:
+  name: "10. post — categoría sin estación (Helados)"
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/category/full"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "name": "Helados {{sfx}}",
+        "description": "Categoría libre para el paso 11",
+        "parent_id": null,
+        "sort_order": 6
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setVar("cat_helados_id", res.getBody().data.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "PASO 10. Crea una categoría sin prep_station_id (queda libre, prep_station: null). Siguiente: payment_client/prep_station_full → 11."

@@ -1,0 +1,57 @@
+info:
+  name: 53 D1 Crear borrador abierto (201)
+  type: http
+  seq: 53
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/stock-transfer"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "origin_warehouse_id": {{origin_warehouse_id}},
+        "destination_warehouse_id": {{destination_warehouse_id}},
+        "user_id": {{user_id}},
+        "notes": "Borrador para probar bloqueo de bodega",
+        "items": [
+          { "product_id": {{product_id}}, "quantity": 1 }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: tenant_id
+      value: "8"
+    - name: origin_warehouse_id
+      value: "9"
+    - name: destination_warehouse_id
+      value: "37"
+    - name: user_id
+      value: "22"
+    - name: product_id
+      value: "818"
+  scripts:
+    - type: after-response
+      code: |-
+        const body = res.getBody();
+        if (body && body.data && body.data.id) {
+          bru.setVar("d_transfer_id", body.data.id);
+          console.log("d_transfer_id =", body.data.id, body.data.number);
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Deja un traslado abierto en la bodega origen para probar el 54."

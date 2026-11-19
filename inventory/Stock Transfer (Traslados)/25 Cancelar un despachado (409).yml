@@ -1,0 +1,32 @@
+info:
+  name: 25 Cancelar un despachado (409)
+  type: http
+  seq: 25
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/stock-transfer/{{transfer_id}}/cancel"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  body:
+    type: json
+    data: |-
+      {
+        "user_id": {{user_id}}
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: user_id
+      value: "22"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

@@ -1,0 +1,31 @@
+info:
+  name: 13.7 Entregar (ready → completed)
+  type: http
+  seq: 7
+
+http:
+  method: PUT
+  url: "{{url-payment-client}}payment-client-service/api/kitchen-ticket/{{kitchen_ticket_id}}/status"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "ticket_status": "completed"
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: kitchen_ticket_id
+      value: "13"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: Esperado 200 y evento con completed_at. La pantalla debe quitarla.

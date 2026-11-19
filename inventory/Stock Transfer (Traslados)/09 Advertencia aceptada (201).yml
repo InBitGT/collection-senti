@@ -1,0 +1,61 @@
+info:
+  name: 09 Advertencia aceptada (201)
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/stock-transfer"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "origin_warehouse_id": {{origin_warehouse_id}},
+        "destination_warehouse_id": {{destination_warehouse_id}},
+        "user_id": {{user_id}},
+        "notes": "Prueba de traslado",
+        "accept_expiry_warning": true,
+        "accept_batch_status_warning": true,
+        "items": [
+          {
+            "product_id": {{expiring_batch_product_id}},
+            "quantity": 1
+          }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: tenant_id
+      value: "8"
+    - name: origin_warehouse_id
+      value: "9"
+    - name: destination_warehouse_id
+      value: "37"
+    - name: user_id
+      value: "22"
+    - name: expiring_batch_product_id
+      value: "818"
+  scripts:
+    - type: after-response
+      code: |-
+        const body = res.getBody();
+        if (body && body.data && body.data.id) {
+          bru.setVar("transfer_id", body.data.id);
+          console.log("transfer_id =", body.data.id, body.data.number);
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: Esperado 201 y expiry_warning_accepted_by / batch_status_warning_accepted_by con el usuario.

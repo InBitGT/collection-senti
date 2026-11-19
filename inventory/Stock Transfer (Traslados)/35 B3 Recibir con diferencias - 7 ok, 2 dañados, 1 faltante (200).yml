@@ -1,0 +1,51 @@
+info:
+  name: 35 B3 Recibir con diferencias - 7 ok, 2 dañados, 1 faltante (200)
+  type: http
+  seq: 35
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/stock-transfer/{{b_transfer_id}}/receive"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  body:
+    type: json
+    data: |-
+      {
+        "user_id": {{user_id}},
+        "notes": "Recepción de prueba",
+        "items": [
+          {
+            "item_id": {{b_item_id}},
+            "qty_accepted": 7,
+            "qty_rejected": 2,
+            "rejection_reason": "damaged",
+            "notes": "2 cajas golpeadas y 1 no venía"
+          }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: user_id
+      value: "22"
+  scripts:
+    - type: after-response
+      code: |-
+        const body = res.getBody();
+        if (body && body.data && body.data.return_transfer) {
+          bru.setVar("return_transfer_id", body.data.return_transfer.id);
+          console.log("retorno =", body.data.return_transfer.id, body.data.return_transfer.number);
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: Esperado status received_with_differences; qty_accepted 7, qty_rejected 2, qty_missing 1; return_transfer con número TRF nuevo en tránsito. El destino sube solo 7.

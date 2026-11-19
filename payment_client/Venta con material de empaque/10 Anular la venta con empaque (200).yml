@@ -1,0 +1,34 @@
+info:
+  name: 10 Anular la venta con empaque (200)
+  type: http
+  seq: 10
+
+http:
+  method: POST
+  url: "{{url-payment-client}}payment-client-service/api/order/{{order_id}}/reverse"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  body:
+    type: json
+    data: |-
+      {
+        "reversed_by": {{user_id}},
+        "reason": "prueba de anulación con empaque"
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: user_id
+      value: "22"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Usa order_id del 02. La orden queda cancelled y el empaque regresa al inventario: corre inventory > Material de empaque (venta) > 03 antes y después para ver stock_qty."

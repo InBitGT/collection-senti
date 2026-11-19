@@ -1,0 +1,28 @@
+info:
+  name: 49 Historial con resumen (200)
+  type: http
+  seq: 49
+
+http:
+  method: GET
+  url: "{{url-inventory}}inventory-service/api/stock-transfer?tenant_id={{tenant_id}}&page=1&page_size=20"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  auth: inherit
+
+runtime:
+  variables:
+    - name: tenant_id
+      value: "8"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Además de data, revisa data.summary: total_transfers, by_status (con label), qty_sent/accepted/rejected/missing, value_sent/rejected/lost, compliance_rate y avg_hours_in_transit. El resumen es sobre TODO lo filtrado, no solo la página: prueba con page_size=1 y debe dar los mismos totales."

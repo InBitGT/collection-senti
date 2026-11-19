@@ -1,0 +1,22 @@
+info:
+  name: 09 Factura con packaging (200)
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: "{{url-payment-client}}payment-client-service/api/fiscal-document/{{fiscal_document_id}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Usa fiscal_document_id del 02. Trae items y debajo packaging. subtotal y total ya incluyen el empaque."

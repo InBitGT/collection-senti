@@ -1,0 +1,28 @@
+info:
+  name: "9. post estación inexistente (400)"
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/category/full"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "name": "No se crea {{sfx}}",
+        "prep_station_id": 99999999
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "PASO 9. 400 'estación 99999999 no encontrada'. La categoría NO se crea."

@@ -1,0 +1,11 @@
+info:
+  name: 13 — Pantalla de cocina (comandas + websocket)
+  type: folder
+  seq: 17
+
+request:
+  auth: inherit
+
+docs:
+  content: "ANTES de correr: abre un WebSocket en Postman (New → WebSocket) a ws://<host>/payment-client-service/api/ws/kitchen?branch_id=<branch_id> y déjalo conectado. Cada paso de esta carpeta debe hacer llegar un evento."
+  type: text/markdown

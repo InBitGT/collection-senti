@@ -1,0 +1,60 @@
+info:
+  name: 01 Crear - producto sin lote (201)
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{url-nginx}}inventory-service/api/stock-transfer"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "origin_warehouse_id": {{origin_warehouse_id}},
+        "destination_warehouse_id": {{destination_warehouse_id}},
+        "user_id": {{user_id}},
+        "notes": "Prueba de traslado",
+        "items": [
+          {
+            "product_id": {{product_id}},
+            "quantity": 2,
+            "notes": "Producto sin lote"
+          }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: tenant_id
+      value: "8"
+    - name: origin_warehouse_id
+      value: "9"
+    - name: destination_warehouse_id
+      value: "37"
+    - name: user_id
+      value: "22"
+    - name: product_id
+      value: "818"
+  scripts:
+    - type: after-response
+      code: |-
+        const body = res.getBody();
+        if (body && body.data && body.data.id) {
+          bru.setVar("transfer_id", body.data.id);
+          console.log("transfer_id =", body.data.id, body.data.number);
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Crea un borrador (status draft). No mueve stock. Guarda transfer_id. Revisa: number TRF-xxxxxx, origin.branch.name, created_by con username."

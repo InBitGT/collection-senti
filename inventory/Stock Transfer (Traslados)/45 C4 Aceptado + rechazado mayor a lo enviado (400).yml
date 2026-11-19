@@ -1,0 +1,41 @@
+info:
+  name: 45 C4 Aceptado + rechazado mayor a lo enviado (400)
+  type: http
+  seq: 45
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/stock-transfer/{{c_transfer_id}}/receive"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  body:
+    type: json
+    data: |-
+      {
+        "user_id": {{user_id}},
+        "notes": "Recepción de prueba",
+        "items": [
+          {
+            "item_id": {{c_item_id}},
+            "qty_accepted": 2,
+            "qty_rejected": 1,
+            "rejection_reason": "damaged",
+            "notes": "prueba"
+          }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: user_id
+      value: "22"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

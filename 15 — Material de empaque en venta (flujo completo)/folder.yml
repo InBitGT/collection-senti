@@ -1,0 +1,11 @@
+info:
+  name: 15 — Material de empaque en venta (flujo completo)
+  type: folder
+  seq: 19
+
+request:
+  auth: inherit
+
+docs:
+  content: "Flujo completo de arriba hacia abajo. 15.0 variables (edita su script). 15.1–15.2 categorías. 15.3–15.6 empaques (con precio, sin precio, solo modificador, error de bandera). 15.7 producto a vender con la Caja como modificador. 15.8 stock. 15.9–15.10 pago y caja. 15.11–15.12 GETs de empaque. 15.13–15.18 ventas (sin empaque, con precio, gratis, varios, modificador actual, mezclada). 15.19–15.23 errores. 15.24–15.28 detalle, factura y anulación con stock. 15.29–15.33 quitar/poner en venta y validación de type. 15.34 al final (descuenta stock aunque falle)."
+  type: text/markdown

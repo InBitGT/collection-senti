@@ -1,0 +1,33 @@
+info:
+  name: "9 - Error - correo invalido (400)"
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: "{{url-email}}email-service/api/email/send"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 8,
+        "source_action": "prueba_error",
+        "to": ["esto-no-es-correo"],
+        "subject": "No se envía",
+        "body_text": "x"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Valida cada correo de to, cc y bcc."

@@ -1,0 +1,25 @@
+info:
+  name: "5 - Detalle y estado del correo"
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{url-email}}email-service/api/email/{{email_id}}?tenant_id=8"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+  params:
+    - name: tenant_id
+      value: "8"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Trae destinatarios, cuerpo, adjuntos (sin el contenido) y events (queued, sending, sent / retry_scheduled / failed). status sent + provider_message_id = SES lo aceptó."

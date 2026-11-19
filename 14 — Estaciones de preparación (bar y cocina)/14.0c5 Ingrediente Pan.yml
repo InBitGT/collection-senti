@@ -1,0 +1,39 @@
+info:
+  name: "14.0c5 Ingrediente Pan"
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/product"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "category_id": {{cat_insumos_id}},
+        "name": "Pan de hamburguesa",
+        "sku": "ING-PAN-{{sfx}}",
+        "type": "ingredient",
+        "unit_of_measure_id": {{unit_of_measure_id}},
+        "availability_status": "available"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = res.getBody().data || {};
+        bru.setVar("pan_id", d.product_id ?? d.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Ingrediente (type ingredient). Su stock es el que consume la receta."

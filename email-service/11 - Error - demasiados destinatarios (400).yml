@@ -1,0 +1,35 @@
+info:
+  name: "11 - Error - demasiados destinatarios (400)"
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: "{{url-email}}email-service/api/email/send"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 8,
+        "source_action": "prueba_error",
+        "to": ["a1@inbit.space","a2@inbit.space","a3@inbit.space","a4@inbit.space","a5@inbit.space","a6@inbit.space"],
+        "cc": ["a7@inbit.space","a8@inbit.space","a9@inbit.space","a10@inbit.space"],
+        "bcc": ["a11@inbit.space"],
+        "subject": "No se envía",
+        "body_text": "x"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "11 destinatarios con EMAIL_MAX_RECIPIENTS=10."

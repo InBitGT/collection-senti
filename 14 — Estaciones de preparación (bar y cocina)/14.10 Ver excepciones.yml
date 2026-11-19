@@ -1,0 +1,19 @@
+info:
+  name: "14.10 Ver excepciones por producto"
+  type: http
+  seq: 34
+
+http:
+  method: GET
+  url: "{{url-payment-client}}payment-client-service/api/prep-station-product?prep_station_id={{bar_station_id}}"
+  params:
+    - name: prep_station_id
+      value: "{{bar_station_id}}"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

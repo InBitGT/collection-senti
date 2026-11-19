@@ -1,0 +1,50 @@
+info:
+  name: 2 - Enviar con HTML y nombre de remitente
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{url-email}}email-service/api/email/send"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 8,
+        "tenant_name": "Tenant de pruebas",
+        "user_id": 1,
+        "username": "gera",
+        "first_name": "Gera",
+        "last_name": "Samayoa",
+        "source_action": "prueba_html",
+        "from_name": "Senti Reportes",
+        "to": [
+          "inbitgt@gmail.com"
+        ],
+        "subject": "Prueba email-service — HTML con tildes y ñ",
+        "body_text": "Versión en texto para clientes sin HTML.",
+        "body_html": "<h2>Reporte de prueba</h2><p>Hola, este correo trae <b>HTML</b>, tildes (á é í ó ú) y ñ.</p>"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = res.getBody().data || {};
+        if (d.email_id) bru.setVar("email_id", d.email_id);
+        console.log("email_id =", d.email_id, "status =", d.status, "duplicated =", d.duplicated);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: Los nombres (tenant_name, username, first_name, last_name) son opcionales y se guardan como foto para el historial. El remitente se ve como Senti Reportes <no-reply@inbit.space>. Si respondes el correo, la respuesta va a EMAIL_REPLY_TO.

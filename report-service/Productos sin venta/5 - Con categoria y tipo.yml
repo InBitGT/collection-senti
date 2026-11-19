@@ -1,0 +1,32 @@
+info:
+  name: Con categoria y tipo
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{url-report}}report-service/api/report/products-without-sales?tenant_id=8&days=30&category_id=57&type=finished_product"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+  params:
+    - name: tenant_id
+      value: "8"
+      type: query
+    - name: days
+      value: "30"
+      type: query
+    - name: category_id
+      value: "57"
+      type: query
+    - name: type
+      value: "finished_product"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

@@ -1,0 +1,55 @@
+info:
+  name: "16 - Enviar con bloques y adjunto"
+  type: http
+  seq: 16
+
+http:
+  method: POST
+  url: "{{url-email}}email-service/api/email/send"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 8,
+        "tenant_name": "Tenant de pruebas",
+        "user_id": 1,
+        "username": "gera",
+        "first_name": "Gera",
+        "last_name": "Samayoa",
+        "source_action": "prueba_bloques",
+        "from_name": "Senti",
+        "to": ["inbitgt@gmail.com"],
+        "subject": "Prueba de bloques",
+        "preheader": "Correo armado con bloques en email-service.",
+        "attachments": [{ "file_name": "ventas-prueba.csv", "content_type": "text/csv", "content_base64": "cHJvZHVjdG8sY2FudGlkYWQsbW9udG8KQ2Fmw6kgYW1lcmljYW5vLDMsNDUuMDAKUGFuIGR1bGNlLDUsMjUuMDAK" }],
+        "blocks": [
+          { "type": "heading", "fields": { "eyebrow": "Librería El Estudiante", "title": "Detalle de ventas", "subtitle": "del 01/11/2026 al 30/11/2026" } },
+          { "type": "text", "fields": { "text": "**Gera Samayoa** te envía este reporte desde Senti." } },
+          { "type": "box", "fields": { "label": "Mensaje", "text": "Buen día, adjunto el reporte.\nSaludos." } },
+          { "type": "attachment_notice", "fields": { "icon": "clip" } },
+          { "type": "button", "fields": { "label": "Abrir Senti →", "url": "https://senti.inbit.space/" } }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = res.getBody().data || {};
+        if (d.email_id) bru.setVar("email_id", d.email_id);
+        console.log("email_id =", d.email_id, "status =", d.status);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Igual que el 14 pero se envía. body_text se arma solo con los bloques. Los íconos solo se ven en Gmail cuando EMAIL_ASSETS_URL es pública (servidor)."

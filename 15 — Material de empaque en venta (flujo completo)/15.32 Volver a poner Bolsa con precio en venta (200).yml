@@ -1,0 +1,26 @@
+info:
+  name: "15.32 Volver a poner Bolsa con precio en venta (200)"
+  type: http
+  seq: 33
+
+http:
+  method: PUT
+  url: "{{url-inventory}}inventory-service/api/product/{{bolsa_precio_id}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "available_at_checkout": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "available_at_checkout true otra vez. Corre 15.11: vuelve a salir."

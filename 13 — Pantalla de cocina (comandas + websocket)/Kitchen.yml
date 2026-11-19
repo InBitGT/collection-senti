@@ -1,0 +1,12 @@
+info:
+  name: Kitchen
+  type: websocket
+  seq: 11
+
+websocket:
+  url: ws://localhost:8089/payment-client-service/api/ws/kitchen?branch_id=7
+  auth: inherit
+
+settings:
+  timeout: 0
+  keepAliveInterval: 0

@@ -1,0 +1,26 @@
+info:
+  name: "15.29 Quitar Bolsa con precio de la pantalla de venta (200)"
+  type: http
+  seq: 30
+
+http:
+  method: PUT
+  url: "{{url-inventory}}inventory-service/api/product/{{bolsa_precio_id}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "available_at_checkout": false
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "PUT de producto con available_at_checkout false. El resto del producto no cambia."

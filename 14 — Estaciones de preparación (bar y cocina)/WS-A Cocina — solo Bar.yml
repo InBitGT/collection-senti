@@ -1,0 +1,12 @@
+info:
+  name: "WS-A Cocina — solo Bar (conectar aquí)"
+  type: websocket
+  seq: 24
+
+websocket:
+  url: "ws://localhost:8089/payment-client-service/api/ws/kitchen?branch_id={{branch_id}}&prep_station_ids={{bar_station_id}}"
+  auth: inherit
+
+settings:
+  timeout: 0
+  keepAliveInterval: 0

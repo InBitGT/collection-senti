@@ -1,0 +1,32 @@
+info:
+  name: "14.2 Crear estación Cocina"
+  type: http
+  seq: 23
+
+http:
+  method: POST
+  url: "{{url-payment-client}}payment-client-service/api/prep-station"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "name": "Cocina",
+        "code": "cocina"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setVar("cocina_station_id", res.getBody().data.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

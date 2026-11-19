@@ -1,0 +1,48 @@
+info:
+  name: "14.0c3 Ingrediente + Modificador Azúcar"
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/product"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "category_id": {{cat_insumos_id}},
+        "name": "Azúcar (porción)",
+        "sku": "ING-AZU-{{sfx}}",
+        "type": "ingredient",
+        "unit_of_measure_id": {{unit_of_measure_id}},
+        "availability_status": "available",
+        "is_modifier": true,
+        "modifier_name": "Azúcar extra",
+        "modifier_quantity": 1,
+        "modifier_min_selection": 0,
+        "modifier_max_selection": 3,
+        "modifier_price_adjustment": 0,
+        "modifier_is_default": false,
+        "modifier_type": "extra"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = res.getBody().data || {};
+        bru.setVar("azucar_id", d.product_id);
+        bru.setVar("azucar_modifier_id", d.product_modifier_id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Un mismo producto puede ser ingrediente y modificador. Va en la receta de Limonada y Café, y además se ofrece como 'Azúcar extra' (gratis, hasta 3) en el Café. Ambos usos descuentan del mismo stock."

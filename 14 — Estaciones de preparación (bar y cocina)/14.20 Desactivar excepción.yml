@@ -1,0 +1,17 @@
+info:
+  name: "14.20 Desactivar excepción de Papas fritas"
+  type: http
+  seq: 46
+
+http:
+  method: DELETE
+  url: "{{url-payment-client}}payment-client-service/api/prep-station-product/{{psp_id}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Desde ahora Papas fritas vuelven a salir por su categoría (Cocina). Puedes repetir 14.11 para comprobarlo."

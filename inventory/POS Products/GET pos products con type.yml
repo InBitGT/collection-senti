@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{url-inventory}}inventory-service/api/pos/products?warehouse_id=9&tenant_id=8&type=finished_product"
+  url: "{{url-inventory}}inventory-service/api/pos/products?warehouse_id=36&tenant_id=8&type=finished_product"
   headers:
     - name: Content-Type
       value: application/json
@@ -13,7 +13,7 @@ http:
       value: Bearer {{access_token}}
   params:
     - name: warehouse_id
-      value: "9"
+      value: "36"
       type: query
     - name: tenant_id
       value: "8"
@@ -32,4 +32,3 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
-  forwardAuthorizationHeader: true

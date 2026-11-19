@@ -1,0 +1,23 @@
+info:
+  name: 36 B4 Acta de recepción (200)
+  type: http
+  seq: 36
+
+http:
+  method: GET
+  url: "{{url-inventory}}inventory-service/api/stock-transfer/{{b_transfer_id}}/reception"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Por ítem: enviado 10, aceptado 7, rechazado 2 (Dañado), faltante 1 con valores en Q. Totales y compliance_rate 0.7. return_transfer ligado."

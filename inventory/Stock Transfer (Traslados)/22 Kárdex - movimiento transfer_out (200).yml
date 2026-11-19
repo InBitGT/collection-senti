@@ -1,0 +1,30 @@
+info:
+  name: 22 Kárdex - movimiento transfer_out (200)
+  type: http
+  seq: 22
+
+http:
+  method: GET
+  url: "{{url-inventory}}inventory-service/api/inventory-movement?warehouse_id={{origin_warehouse_id}}&product_id={{product_id}}&movement_type=transfer_out"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  auth: inherit
+
+runtime:
+  variables:
+    - name: origin_warehouse_id
+      value: "9"
+    - name: product_id
+      value: "818"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Debe aparecer un movimiento transfer_out con qty 2, unit_cost, reference_type stock_transfer, reference_id = transfer_id y reference_number = TRF-xxxxxx."

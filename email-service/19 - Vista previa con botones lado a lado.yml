@@ -1,0 +1,41 @@
+info:
+  name: "19 - Vista previa con botones lado a lado"
+  type: http
+  seq: 19
+
+http:
+  method: POST
+  url: "{{url-email}}email-service/api/email/preview"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "subject": "Botones",
+        "blocks": [
+          { "type": "heading", "fields": { "title": "Botones lado a lado" } },
+          { "type": "buttons", "rows": [
+              ["Abrir Senti →", "https://senti.inbit.space/", "primary"],
+              ["Ver reportes", "https://senti.inbit.space/", "outline"]
+          ] },
+          { "type": "buttons", "rows": [
+              ["Uno", "https://senti.inbit.space/", ""],
+              ["Dos", "https://senti.inbit.space/", "outline"],
+              ["Tres", "https://senti.inbit.space/", ""]
+          ] }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Bloque buttons: 2 o 3 botones lado a lado. Cada fila es [texto, url, estilo]; estilo primary (blanco), outline (contorno) o vacío (= primary). Para un solo botón se sigue usando el bloque button."

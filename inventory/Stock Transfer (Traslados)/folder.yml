@@ -1,0 +1,11 @@
+info:
+  name: Stock Transfer (Traslados)
+  type: folder
+  seq: 30
+
+request:
+  auth: inherit
+
+docs:
+  content: "Traslados de bodega. ANTES de correr: edita y ejecuta '00 Variables de prueba' con IDs reales de tu base (tenant, usuario, bodegas, productos). Los requests que crean guardan transfer_id automáticamente. El nombre de cada request dice el resultado esperado."
+  type: text/markdown

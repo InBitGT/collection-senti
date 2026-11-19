@@ -1,0 +1,38 @@
+info:
+  name: 30 A3 Recibir todo (200)
+  type: http
+  seq: 30
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/stock-transfer/{{a_transfer_id}}/receive"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  body:
+    type: json
+    data: |-
+      {
+        "user_id": {{user_id}},
+        "notes": "Recepción de prueba",
+        "items": [
+          { "item_id": {{a_item_id}}, "qty_accepted": 3, "qty_rejected": 0 }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: user_id
+      value: "22"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Esperado status received, received_by con nombre, items[0].qty_accepted = 3, qty_missing = 0, totals.compliance_rate = 1. Sin return_transfer."

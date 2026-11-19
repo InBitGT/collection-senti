@@ -1,0 +1,58 @@
+info:
+  name: 23 - Error - enviar a direccion bloqueada (400)
+  type: http
+  seq: 23
+
+http:
+  method: POST
+  url: "{{url-email}}email-service/api/email/send"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 8,
+        "tenant_name": "Tenant de pruebas",
+        "user_id": 1,
+        "source_action": "prueba_bloqueada",
+        "to": [
+          "bounce@simulator.amazonses.com"
+        ],
+        "subject": "Prueba simulador SES: bloqueada",
+        "blocks": [
+          {
+            "type": "heading",
+            "fields": {
+              "title": "Prueba de bloqueada"
+            }
+          },
+          {
+            "type": "text",
+            "fields": {
+              "text": "Correo al simulador de SES (bounce@simulator.amazonses.com)."
+            }
+          }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = res.getBody().data || {};
+        if (d.email_id) bru.setVar("email_id", d.email_id);
+        console.log("email_id =", d.email_id, "status =", d.status);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Correr después del 21 (cuando ya esté bloqueada): debe responder 400 'estas direcciones están bloqueadas por rebote o queja'."

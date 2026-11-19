@@ -1,0 +1,28 @@
+info:
+  name: 54 D2 Desactivar bodega con traslado abierto (409)
+  type: http
+  seq: 54
+
+http:
+  method: DELETE
+  url: "{{url-inventory}}inventory-service/api/warehouse/{{origin_warehouse_id}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  auth: inherit
+
+runtime:
+  variables:
+    - name: origin_warehouse_id
+      value: "9"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "⚠️ Córrelo SOLO justo después del 53. Esperado 409 con el mensaje 'la bodega tiene N traslado(s) en borrador o en tránsito'. Si la bodega no tuviera traslados abiertos, este request SÍ la desactivaría."

@@ -1,0 +1,27 @@
+info:
+  name: 04 Empaques de SCRUM-22 con la bandera (200)
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{url-inventory}}inventory-service/api/product?tenant_id={{tenant_id}}&is_modifier=true&type=packaging"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  auth: inherit
+
+runtime:
+  variables:
+    - name: tenant_id
+      value: "8"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "El GET de SCRUM-22 sin cambios: trae todos los empaques. Ahora cada uno trae available_at_checkout (true solo en el creado con el 01, false en los existentes)."

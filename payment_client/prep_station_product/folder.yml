@@ -1,0 +1,7 @@
+info:
+  name: "prep_station_product"
+  type: folder
+  seq: 8
+
+request:
+  auth: inherit

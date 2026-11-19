@@ -1,0 +1,36 @@
+info:
+  name: "14.0a Crear categoría Bebidas"
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/category"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "name": "Bebidas {{sfx}}",
+        "description": "Bebidas frías y calientes",
+        "parent_id": null,
+        "sort_order": 1
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setVar("cat_bebidas_id", res.getBody().data.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Categoría padre. Se asignará a la estación Bar."

@@ -1,0 +1,28 @@
+info:
+  name: "put"
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{url-payment-client}}payment-client-service/api/prep-station-category/{{psc_bebidas_id}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "prep_station_id": {{cocina_station_id}},
+        "category_id": {{cat_bebidas_id}},
+        "status": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Cambia Bebidas de Bar a Cocina. 400 'la categoría X ya está asignada a la estación ...' si la categoría ya está en OTRA asignación activa. Para volver, manda prep_station_id = bar_station_id."

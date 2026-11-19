@@ -1,0 +1,26 @@
+info:
+  name: 52 Por recibir sin branch_id (400)
+  type: http
+  seq: 52
+
+http:
+  method: GET
+  url: "{{url-inventory}}inventory-service/api/stock-transfer/incoming?tenant_id={{tenant_id}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  auth: inherit
+
+runtime:
+  variables:
+    - name: tenant_id
+      value: "8"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

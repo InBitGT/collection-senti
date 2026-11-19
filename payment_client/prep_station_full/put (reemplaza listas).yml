@@ -1,0 +1,28 @@
+info:
+  name: "7. put — volver a asignar Postres a su estación"
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{url-payment-client}}payment-client-service/api/prep-station/full/{{station_full_id}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Postres y café",
+        "category_ids": [ {{cat_postres_id}} ],
+        "product_ids": []
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "PASO 7. category_ids reemplaza la lista: Postres vuelve a la estación Postres. Revisa con inventory/category_full/getbyid."

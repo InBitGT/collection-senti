@@ -1,0 +1,35 @@
+info:
+  name: "15.10 Abrir caja (si no tienes una abierta)"
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: "{{url-payment-client}}payment-client-service/api/cash-register-session/open"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "cash_register_id": {{cash_register_id}},
+        "user_id": {{user_id}},
+        "opening_amount": 500.00
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = res.getBody().data || {};
+        if (d.id) bru.setVar("cash_register_session_id", d.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Si ya hay una sesión abierta, pon su id en cash_register_session_id en el script de 15.0."

@@ -1,0 +1,36 @@
+info:
+  name: 46 C5 Rechazo sin motivo (400)
+  type: http
+  seq: 46
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/stock-transfer/{{c_transfer_id}}/receive"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  body:
+    type: json
+    data: |-
+      {
+        "user_id": {{user_id}},
+        "notes": "Recepción de prueba",
+        "items": [
+          { "item_id": {{c_item_id}}, "qty_accepted": 1, "qty_rejected": 1, "notes": "sin motivo" }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: user_id
+      value: "22"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

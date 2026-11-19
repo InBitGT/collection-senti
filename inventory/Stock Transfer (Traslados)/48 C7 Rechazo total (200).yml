@@ -1,0 +1,43 @@
+info:
+  name: 48 C7 Rechazo total (200)
+  type: http
+  seq: 48
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/stock-transfer/{{c_transfer_id}}/receive"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  body:
+    type: json
+    data: |-
+      {
+        "user_id": {{user_id}},
+        "notes": "Recepción de prueba",
+        "items": [
+          {
+            "item_id": {{c_item_id}},
+            "qty_accepted": 0,
+            "qty_rejected": 2,
+            "rejection_reason": "wrong_product",
+            "notes": "No era el producto pedido"
+          }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: user_id
+      value: "22"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: Esperado status rejected y return_transfer por 2. El destino no sube nada.

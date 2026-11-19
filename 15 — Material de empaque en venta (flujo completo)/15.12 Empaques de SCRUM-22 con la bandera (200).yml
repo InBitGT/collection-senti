@@ -1,0 +1,17 @@
+info:
+  name: "15.12 Empaques de SCRUM-22 con la bandera (200)"
+  type: http
+  seq: 13
+
+http:
+  method: GET
+  url: "{{url-inventory}}inventory-service/api/product?tenant_id={{tenant_id}}&is_modifier=true&type=packaging"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "El GET de SCRUM-22 trae todos: las dos bolsas con available_at_checkout true y la Caja con false."

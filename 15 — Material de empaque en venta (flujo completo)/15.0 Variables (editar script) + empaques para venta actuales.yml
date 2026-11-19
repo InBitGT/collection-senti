@@ -1,0 +1,40 @@
+info:
+  name: "15.0 Variables (editar script) + empaques para venta actuales"
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{url-inventory}}inventory-service/api/product/checkout-packaging?tenant_id={{tenant_id}}&warehouse_id={{warehouse_id}}"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        // ── EDITA ESTOS VALORES con datos reales ──
+        bru.setVar("tenant_id", 8);
+        bru.setVar("branch_id", 7);
+        bru.setVar("warehouse_id", 9);         // bodega de la sucursal (de aquí se descuenta)
+        bru.setVar("user_id", 22);
+        bru.setVar("supplier_id", 9);          // proveedor existente (para el ingreso de stock)
+        bru.setVar("unit_of_measure_id", 21);  // unidad "unidad" de tu catálogo
+        bru.setVar("cash_register_id", 4);     // caja de la sucursal (para 15.10)
+
+        // Si ya tienes una caja abierta, pon su sesión aquí y sáltate 15.10:
+        // bru.setVar("cash_register_session_id", 0);
+
+        // Sufijo para que los SKU no se repitan si corres el flujo varias veces
+        bru.setVar("sfx", String(Date.now()).slice(-6));
+    - type: after-response
+      code: |-
+        const list = res.getBody().data || [];
+        list.forEach(p => console.log(p.id, p.name, "available_at_checkout:", p.available_at_checkout, "precio:", p.modifier_price_adjustment, "stock:", p.stock_qty));
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Edita el script Pre Request con IDs reales. Muestra los empaques que hoy salen en la pantalla de venta."

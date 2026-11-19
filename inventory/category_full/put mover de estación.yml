@@ -1,0 +1,27 @@
+info:
+  name: "5. put — mover Postres a Cocina"
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{url-inventory}}inventory-service/api/category/full/{{cat_postres_id}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Postres",
+        "prep_station_id": {{cocina_station_id}}
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "PASO 5. Si estaba en otra estación, la mueve. Revisa con prep_station_full/getall: Postres ya no está en la estación Postres sino en Cocina (de la carpeta 14)."

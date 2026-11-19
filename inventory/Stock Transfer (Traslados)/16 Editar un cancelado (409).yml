@@ -1,0 +1,38 @@
+info:
+  name: 16 Editar un cancelado (409)
+  type: http
+  seq: 16
+
+http:
+  method: PUT
+  url: "{{url-inventory}}inventory-service/api/stock-transfer/{{transfer_id}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  body:
+    type: json
+    data: |-
+      {
+        "user_id": {{user_id}},
+        "items": [
+          { "product_id": {{product_id}}, "quantity": 1 }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: user_id
+      value: "22"
+    - name: product_id
+      value: "818"
+    - name: transfer_id
+      value: "1"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

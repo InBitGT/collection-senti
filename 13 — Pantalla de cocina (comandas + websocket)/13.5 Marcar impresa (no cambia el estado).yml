@@ -1,0 +1,31 @@
+info:
+  name: 13.5 Marcar impresa (no cambia el estado)
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{url-payment-client}}payment-client-service/api/kitchen-ticket/{{kitchen_ticket_id}}/status"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "ticket_status": "printed"
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: kitchen_ticket_id
+      value: "13"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Esperado 200: sigue en 'preparing', ahora con printed_at."

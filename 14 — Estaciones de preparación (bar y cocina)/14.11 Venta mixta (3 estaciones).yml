@@ -1,0 +1,101 @@
+info:
+  name: "14.11 Venta mixta: Bar + Cocina + General"
+  type: http
+  seq: 35
+
+http:
+  method: POST
+  url: "{{url-payment-client}}payment-client-service/api/order/pos"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "branch_id": {{branch_id}},
+        "warehouse_id": {{warehouse_id}},
+        "user_id": {{user_id}},
+        "cash_register_session_id": {{cash_register_session_id}},
+        "channel": "pos",
+        "tax": 0,
+        "generate_kitchen_ticket": true,
+        "items": [
+          {
+            "product_id": {{bebida_product_id}},
+            "product_name": "Limonada",
+            "category_id": {{cat_bebidas_id}},
+            "product_type": "recipe",
+            "quantity": 2,
+            "unit_price": 15.00
+          },
+          {
+            "product_id": {{cafe_product_id}},
+            "product_name": "Café americano",
+            "category_id": {{cat_calientes_id}},
+            "product_type": "recipe",
+            "product_variant_id": {{cafe_var_grande_id}},
+            "modifier_product_ids": [ {{azucar_id}}, {{azucar_id}} ],
+            "quantity": 1,
+            "unit_price": 25.00
+          },
+          {
+            "product_id": {{comida_product_id}},
+            "product_name": "Hamburguesa",
+            "category_id": {{cat_comida_id}},
+            "product_type": "recipe",
+            "modifier_product_ids": [ {{queso_product_id}} ],
+            "quantity": 1,
+            "unit_price": 50.00,
+            "notes": "Sin cebolla"
+          },
+          {
+            "product_id": {{comida2_product_id}},
+            "product_name": "Papas fritas",
+            "category_id": {{cat_comida_id}},
+            "product_type": "recipe",
+            "quantity": 1,
+            "unit_price": 10.00
+          },
+          {
+            "product_id": 0,
+            "product_name": "Ad-hoc",
+            "quantity": 1,
+            "custom_item": { "name": "Servicio especial", "unit_price": 5.00 }
+          }
+        ],
+        "payments": [
+          {
+            "payment_method_id": {{payment_method_id}},
+            "amount": 120.00,
+            "amount_received": 150.00
+          }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: payment_method_id
+      value: "1"
+  scripts:
+    - type: after-response
+      code: |-
+        const order = res.getBody().data;
+        bru.setVar("order_id", order.id);
+        const tickets = order.kitchen_tickets || [];
+        const barId = Number(bru.getVar("bar_station_id"));
+        const cocId = Number(bru.getVar("cocina_station_id"));
+        const t = (id) => tickets.find(k => (k.prep_station_id ?? null) === id);
+        if (t(barId)) bru.setVar("bar_ticket_id", t(barId).id);
+        if (t(cocId)) bru.setVar("cocina_ticket_id", t(cocId).id);
+        if (t(null)) bru.setVar("general_ticket_id", t(null).id);
+        console.log("comandas:", tickets.map(k => ({ id: k.id, prep_station_id: k.prep_station_id })));
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "unit_price es el precio FINAL que calcula el front: Café Grande 20+5 (+2 Azúcar extra a 0) = 25, Hamburguesa con Extra queso 45+5 = 50. Total 120. 3 comandas: Bar (Limonada, Café Grande, Papas), Cocina (Hamburguesa + Extra queso), General (Servicio especial). Stock: baja Limón 4, Azúcar 5 (2 limonadas + 1 receta café + 2 extra), Café molido 2, Pan 1, Carne 1.05, Queso 1, Papa 2."

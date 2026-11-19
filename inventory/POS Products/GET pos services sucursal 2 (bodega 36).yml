@@ -1,0 +1,31 @@
+info:
+  name: GET pos services sucursal 2 (bodega 36)
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: "{{url-inventory}}inventory-service/api/pos/products?warehouse_id=36&tenant_id=8&type=service"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  params:
+    - name: warehouse_id
+      value: "36"
+      type: query
+    - name: tenant_id
+      value: "8"
+      type: query
+    - name: type
+      value: service
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

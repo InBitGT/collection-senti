@@ -1,0 +1,22 @@
+info:
+  name: "14.16 Board filtro inválido (debe dar 400)"
+  type: http
+  seq: 40
+
+http:
+  method: GET
+  url: "{{url-payment-client}}payment-client-service/api/kitchen-ticket/board?branch_id={{branch_id}}&prep_station_ids=abc"
+  params:
+    - name: branch_id
+      value: "{{branch_id}}"
+      type: query
+    - name: prep_station_ids
+      value: "abc"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,53 @@
+info:
+  name: 14.0g Papas fritas — receta (Comida, con excepción a Bar en 14.7)
+  type: http
+  seq: 17
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/product/full"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "category_id": {{cat_comida_id}},
+        "name": "Papas fritas",
+        "sku": "PAP-{{sfx}}",
+        "type": "recipe",
+        "unit_of_measure_id": {{unit_of_measure_id}},
+        "availability_status": "available",
+        "price": {
+          "amount": 10.00,
+          "currency": "GTQ"
+        },
+        "recipe": {
+          "name": "Receta Papas fritas",
+          "ingredients": [
+            {
+              "ingredient_id": {{papa_id}},
+              "quantity": 2,
+              "waste_factor": 0
+            }
+          ]
+        }
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = res.getBody().data || {};
+        bru.setVar("comida2_product_id", d.product_id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: Es de Comida, pero en 14.7 se le crea la excepción para que salga en Bar.

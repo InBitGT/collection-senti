@@ -1,0 +1,17 @@
+info:
+  name: "14.18b Comanda completa para imprimir (toda la orden)"
+  type: http
+  seq: 44
+
+http:
+  method: GET
+  url: "{{url-payment-client}}payment-client-service/api/kitchen-ticket/order/{{order_id}}/print"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Toda la orden en una sola comanda: encabezado (sucursal, cajero, cliente, canal, hora) + stations[] con cada comanda (estado e items). total_items = suma de cantidades. Solo lectura: no crea comandas ni marca printed_at. 404 si la orden no tiene comandas."

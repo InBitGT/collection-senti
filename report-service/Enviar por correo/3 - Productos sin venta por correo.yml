@@ -1,0 +1,49 @@
+info:
+  name: 3 - Productos sin venta por correo
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{url-report}}report-service/api/report/products-without-sales/send-email?tenant_id=8&sender_user_id=22&days=30"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+    - name: Content-Type
+      value: application/json
+  params:
+    - name: tenant_id
+      value: "8"
+      type: query
+    - name: sender_user_id
+      value: "22"
+      type: query
+    - name: days
+      value: "30"
+      type: query
+  body:
+    type: json
+    data: |-
+      {
+        "to": ["inbitgt@gmail.com"],
+        "cc": [],
+        "message": "Buen día, adjunto el reporte solicitado.\nSaludos."
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = res.getBody().data || {};
+        if (d.email_id) bru.setVar("report_email_id", d.email_id);
+        console.log("email_id =", d.email_id, "status =", d.status, "duplicated =", d.duplicated, "archivo =", d.file_name);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: Mismos filtros que /products-without-sales/export.

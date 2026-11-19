@@ -1,0 +1,86 @@
+info:
+  name: 12 Historial (200)
+  type: http
+  seq: 12
+
+http:
+  method: GET
+  url: "{{url-inventory}}inventory-service/api/stock-transfer?tenant_id={{tenant_id}}&page=1&page_size=20"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  params:
+    - name: tenant_id
+      value: "{{tenant_id}}"
+      type: query
+    - name: page
+      value: "1"
+      type: query
+    - name: page_size
+      value: "20"
+      type: query
+    - name: status
+      value: "draft,cancelled"
+      type: query
+      disabled: true
+    - name: branch_id
+      value: ""
+      type: query
+      disabled: true
+    - name: origin_warehouse_id
+      value: ""
+      type: query
+      disabled: true
+    - name: destination_warehouse_id
+      value: ""
+      type: query
+      disabled: true
+    - name: product_id
+      value: ""
+      type: query
+      disabled: true
+    - name: number
+      value: ""
+      type: query
+      disabled: true
+    - name: date_field
+      value: "created"
+      type: query
+      disabled: true
+    - name: date_from
+      value: "2026-10-01"
+      type: query
+      disabled: true
+    - name: date_to
+      value: "2026-12-31"
+      type: query
+      disabled: true
+    - name: with_differences
+      value: "true"
+      type: query
+      disabled: true
+    - name: transfer_type
+      value: "normal"
+      type: query
+      disabled: true
+    - name: sort
+      value: "-created_at"
+      type: query
+      disabled: true
+  auth: inherit
+
+runtime:
+  variables:
+    - name: tenant_id
+      value: "8"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Paginado: data, page, page_size, total, total_pages. Activa los filtros deshabilitados para probarlos."

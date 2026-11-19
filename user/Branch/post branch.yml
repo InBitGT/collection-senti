@@ -1,0 +1,31 @@
+info:
+  name: post branch
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{url-user}}user-service/api/branch"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Sucursal 2",
+        "description": "Sucursal de prueba para traslados",
+        "tenant_id": 8,
+        "address": {
+          "line1": "4a Avenida 12-34, Zona 10",
+          "line2": "Local 5",
+          "city": "Guatemala",
+          "state": "Guatemala",
+          "country": "Guatemala",
+          "postal_code": "01010"
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

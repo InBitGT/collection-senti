@@ -1,0 +1,27 @@
+info:
+  name: "14.19 Anular venta (cancela todas sus comandas)"
+  type: http
+  seq: 45
+
+http:
+  method: POST
+  url: "{{url-payment-client}}payment-client-service/api/order/{{order_id}}/reverse"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "reversed_by": {{user_id}},
+        "reason": "prueba estaciones"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "kitchen_ticket_cancelled: WS-A 1, WS-B 1, WS-C 3. El stock regresa."

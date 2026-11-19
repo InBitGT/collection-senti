@@ -1,0 +1,45 @@
+info:
+  name: 2 - Enviar con HTML y nombre de remitente copy
+  type: http
+  seq: 14
+
+http:
+  method: POST
+  url: "{{url-email}}email-service/api/email/send"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 8,
+        "user_id": 1,
+        "source_action": "prueba_html",
+        "from_name": "Senti",
+        "to": ["asofimp@gmail.com"],
+        "cc": ["inbitgt@gmail.com", "gerasamayoa419@gmail.com"],
+        "subject": "Hola Sofy",
+        "body_text": "Hola Sofy",
+        "body_html": "<div style=\"font-family: Arial, sans-serif; text-align: center; padding: 40px 20px;\"><h1 style=\"color: #7B2CBF; font-size: 48px; margin: 0;\">Hola Sofy</h1><p style=\"color: #9D4EDD; font-size: 18px; margin-top: 16px;\">Este correo salió desde email-service de Senti</p></div>"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = res.getBody().data || {};
+        if (d.email_id) bru.setVar("email_id", d.email_id);
+        console.log("email_id =", d.email_id, "status =", d.status, "duplicated =", d.duplicated);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: El remitente se ve como Senti Reportes <no-reply@inbit.space>. Si respondes el correo, la respuesta va a EMAIL_REPLY_TO.

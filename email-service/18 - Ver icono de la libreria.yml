@@ -1,0 +1,18 @@
+info:
+  name: "18 - Ver icono de la libreria"
+  type: http
+  seq: 18
+
+http:
+  method: GET
+  url: "{{url-email}}email-service/assets/icons/clip.png"
+  auth: none
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Íconos disponibles: alert, calendar, check, clip, download, info, invoice, link, report, user. Público (sin token): lo pide Gmail al mostrar el correo."

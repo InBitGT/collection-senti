@@ -1,0 +1,24 @@
+info:
+  name: "15.11 Empaques para venta (200)"
+  type: http
+  seq: 12
+
+http:
+  method: GET
+  url: "{{url-inventory}}inventory-service/api/product/checkout-packaging?tenant_id={{tenant_id}}&warehouse_id={{warehouse_id}}"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const list = res.getBody().data || [];
+        list.forEach(p => console.log(p.id, p.name, "available_at_checkout:", p.available_at_checkout, "precio:", p.modifier_price_adjustment, "stock:", p.stock_qty));
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Deben salir Bolsa con precio (1.50) y Bolsa gratis (0), cada una con stock 50. La Caja modificador NO sale."

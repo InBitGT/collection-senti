@@ -1,0 +1,36 @@
+info:
+  name: "14.0c1 Crear categoría Insumos (ingredientes, no se vende)"
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/category"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "name": "Insumos {{sfx}}",
+        "description": "Ingredientes de recetas",
+        "parent_id": null,
+        "sort_order": 9
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setVar("cat_insumos_id", res.getBody().data.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Categoría para los ingredientes. No se asigna a ninguna estación porque no se venden solos."

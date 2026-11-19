@@ -1,0 +1,31 @@
+info:
+  name: 13.9 Reabrir una completada (debe dar 409)
+  type: http
+  seq: 9
+
+http:
+  method: PUT
+  url: "{{url-payment-client}}payment-client-service/api/kitchen-ticket/{{kitchen_ticket_id}}/status"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "ticket_status": "preparing"
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: kitchen_ticket_id
+      value: "10"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: Los estados completed y cancelled son finales. Esperado 409.

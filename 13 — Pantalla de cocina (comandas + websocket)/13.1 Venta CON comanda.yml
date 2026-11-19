@@ -1,0 +1,48 @@
+info:
+  name: 13.1 Venta CON comanda
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{url-payment-client}}payment-client-service/api/order/pos"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "branch_id": {{branch_id}},
+        "warehouse_id": {{warehouse_id}},
+        "user_id": {{user_id}},
+        "cash_register_session_id": {{cash_register_session_id}},
+        "channel": "pos",
+        "tax": 0,
+        "generate_kitchen_ticket": true,
+        "items": [
+          {
+            "product_id": {{producto_simple_id}},
+            "product_name": "Agua de coco",
+            "quantity": 2,
+            "unit_price": 25.00,
+            "notes": "Bien fría"
+          }
+        ],
+        "payments": [
+          {
+            "payment_method_id": {{payment_method_id}},
+            "amount": 50.00,
+            "amount_received": 50.00
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: Copia kitchen_tickets[0].id del response a kitchen_ticket_id. En el WebSocket debe llegar 'kitchen_ticket_created' con los productos.

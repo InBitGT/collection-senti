@@ -1,0 +1,11 @@
+info:
+  name: Venta con material de empaque
+  type: folder
+  seq: 20
+
+request:
+  auth: inherit
+
+docs:
+  content: "Venta POS con packaging[] (empaque agregado aparte, productos con available_at_checkout = true). Antes: sesión de caja abierta, producto con stock y el empaque de inventory > Material de empaque (venta) > 01 con ingreso de inventario. Cambia los IDs en las Vars de cada request."
+  type: text/markdown

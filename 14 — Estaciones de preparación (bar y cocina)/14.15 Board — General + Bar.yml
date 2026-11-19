@@ -1,0 +1,22 @@
+info:
+  name: "14.15 Board General + Bar"
+  type: http
+  seq: 39
+
+http:
+  method: GET
+  url: "{{url-payment-client}}payment-client-service/api/kitchen-ticket/board?branch_id={{branch_id}}&prep_station_ids=0,{{bar_station_id}}"
+  params:
+    - name: branch_id
+      value: "{{branch_id}}"
+      type: query
+    - name: prep_station_ids
+      value: "0,{{bar_station_id}}"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

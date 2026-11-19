@@ -1,0 +1,79 @@
+info:
+  name: 14 - Vista previa con bloques (reporte)
+  type: http
+  seq: 14
+
+http:
+  method: POST
+  url: "{{url-email}}email-service/api/email/preview"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "subject": "Detalle de ventas",
+        "preheader": "Gera Samayoa te envía el reporte Detalle de ventas.",
+        "attachments": [
+          {
+            "file_name": "detalle-ventas_2026-11-01_2026-11-30.xlsx"
+          }
+        ],
+        "blocks": [
+          {
+            "type": "heading",
+            "fields": {
+              "eyebrow": "Librería El Estudiante",
+              "title": "Detalle de ventas",
+              "subtitle": "del 01/11/2026 al 30/11/2026"
+            }
+          },
+          {
+            "type": "text",
+            "fields": {
+              "text": "**Gera Samayoa** te envía este reporte desde Senti."
+            }
+          },
+          {
+            "type": "box",
+            "fields": {
+              "label": "Mensaje",
+              "text": "Buen día, adjunto el reporte.\nSaludos."
+            }
+          },
+          {
+            "type": "attachment_notice",
+            "fields": {
+              "icon": "invoice",
+              "text": "Lo encuentras como archivo adjunto al final de este correo ⬇"
+            }
+          },
+              {
+            "type": "button",
+            "fields": {
+              "label": "Abrir Senti →",
+              "url": "https://senti.inbit.space/"
+            }
+                },
+          {
+            "type": "button",
+            "fields": {
+              "label": "Abrir Senti →",
+              "url": "https://senti.inbit.space/"
+            }
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "No envía nada: devuelve el HTML armado (pestaña Preview de Bruno o pega el HTML en el navegador). Solo con EMAIL_HTTP_SEND_ENABLED=true. En local los íconos cargan de localhost."

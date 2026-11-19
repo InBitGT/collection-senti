@@ -1,0 +1,25 @@
+info:
+  name: "8 - Reintentar correo fallido"
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{url-email}}email-service/api/email/{{email_id}}/retry?tenant_id=8"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+  params:
+    - name: tenant_id
+      value: "8"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Solo para correos en failed (202). Si el correo ya se envió responde 409. Para probarlo: pon un email_id de status failed del request 7."

@@ -1,0 +1,60 @@
+info:
+  name: 14.0f Hamburguesa — receta + modificador Extra queso (Comida → Cocina)
+  type: http
+  seq: 16
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/product/full"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "category_id": {{cat_comida_id}},
+        "name": "Hamburguesa",
+        "sku": "HAM-{{sfx}}",
+        "type": "recipe",
+        "unit_of_measure_id": {{unit_of_measure_id}},
+        "availability_status": "available",
+        "price": {
+          "amount": 45.00,
+          "currency": "GTQ"
+        },
+        "product_modifier_ids": [ {{queso_modifier_id}}
+        ],
+        "recipe": {
+          "name": "Receta Hamburguesa",
+          "ingredients": [
+            {
+              "ingredient_id": {{pan_id}},
+              "quantity": 1,
+              "waste_factor": 0
+            },
+            {
+              "ingredient_id": {{carne_id}},
+              "quantity": 1,
+              "waste_factor": 5
+            }
+          ]
+        }
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = res.getBody().data || {};
+        bru.setVar("comida_product_id", d.product_id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: Receta + modificador asignado (Extra queso). waste_factor 5 = 5% de merma en la carne. Sale en Cocina.

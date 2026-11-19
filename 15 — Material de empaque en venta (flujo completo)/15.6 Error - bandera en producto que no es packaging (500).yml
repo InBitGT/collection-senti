@@ -1,0 +1,42 @@
+info:
+  name: "15.6 Error - bandera en producto que no es packaging (500)"
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/product"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "category_id": {{cat_empaque_id}},
+        "name": "Ingrediente marcado",
+        "sku": "ING-{{sfx}}",
+        "type": "ingredient",
+        "unit_of_measure_id": {{unit_of_measure_id}},
+        "average_cost": 0.30,
+        "availability_status": "available",
+        "is_modifier": true,
+        "modifier_name": "Ingrediente marcado",
+        "modifier_quantity": 1,
+        "modifier_min_selection": 0,
+        "modifier_max_selection": 1,
+        "modifier_price_adjustment": 0,
+        "modifier_is_default": false,
+        "modifier_type": "packing",
+        "available_at_checkout": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "available_at_checkout: true con type ingredient: available_at_checkout solo aplica a productos type 'packaging'. No crea nada (el create responde 500 en sus validaciones)."

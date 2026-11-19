@@ -1,0 +1,58 @@
+info:
+  name: 20 - Simulador - entrega
+  type: http
+  seq: 20
+
+http:
+  method: POST
+  url: "{{url-email}}email-service/api/email/send"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 8,
+        "tenant_name": "Tenant de pruebas",
+        "user_id": 1,
+        "source_action": "prueba_entrega",
+        "to": [
+          "success@simulator.amazonses.com"
+        ],
+        "subject": "Prueba simulador SES: entrega",
+        "blocks": [
+          {
+            "type": "heading",
+            "fields": {
+              "title": "Prueba de entrega"
+            }
+          },
+          {
+            "type": "text",
+            "fields": {
+              "text": "Correo al simulador de SES (success@simulator.amazonses.com)."
+            }
+          }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = res.getBody().data || {};
+        if (d.email_id) bru.setVar("email_id", d.email_id);
+        console.log("email_id =", d.email_id, "status =", d.status);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Simulador de SES: se entrega. Unos segundos después, el detalle (request 5) debe traer el evento delivered."

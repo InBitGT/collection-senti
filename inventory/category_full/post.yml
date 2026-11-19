@@ -1,0 +1,38 @@
+info:
+  name: "2. post — crear categoría Postres con la estación Postres"
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/category/full"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "name": "Postres {{sfx}}",
+        "description": "Pasteles y helados",
+        "parent_id": null,
+        "sort_order": 5,
+        "prep_station_id": {{station_full_id}}
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = res.getBody().data;
+        bru.setVar("cat_postres_id", d.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "PASO 2. Crea la categoría y la asigna de una vez a la estación del paso 1. Guarda cat_postres_id. 400 si la estación no existe, está desactivada o es de otro tenant (y la categoría no se crea)."

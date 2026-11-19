@@ -1,0 +1,30 @@
+info:
+  name: 31 A4 Stock destino (200)
+  type: http
+  seq: 31
+
+http:
+  method: GET
+  url: "{{url-inventory}}inventory-service/api/inventory-stock?warehouse_id={{destination_warehouse_id}}&product_id={{product_id}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  auth: inherit
+
+runtime:
+  variables:
+    - name: destination_warehouse_id
+      value: "37"
+    - name: product_id
+      value: "818"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "La bodega destino debe tener +3 respecto a antes de recibir. Si no tenía stock, se creó la fila con average_cost = unit_cost del traslado."

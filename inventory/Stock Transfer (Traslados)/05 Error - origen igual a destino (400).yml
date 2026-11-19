@@ -1,0 +1,44 @@
+info:
+  name: 05 Error - origen igual a destino (400)
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/stock-transfer"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "origin_warehouse_id": {{origin_warehouse_id}},
+        "destination_warehouse_id": {{origin_warehouse_id}},
+        "user_id": {{user_id}},
+        "items": [
+          { "product_id": {{product_id}}, "quantity": 1 }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: tenant_id
+      value: "8"
+    - name: origin_warehouse_id
+      value: "9"
+    - name: user_id
+      value: "22"
+    - name: product_id
+      value: "818"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

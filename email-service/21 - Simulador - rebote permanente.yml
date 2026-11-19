@@ -1,0 +1,58 @@
+info:
+  name: 21 - Simulador - rebote permanente
+  type: http
+  seq: 21
+
+http:
+  method: POST
+  url: "{{url-email}}email-service/api/email/send"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 8,
+        "tenant_name": "Tenant de pruebas",
+        "user_id": 1,
+        "source_action": "prueba_rebote",
+        "to": [
+          "bounce@simulator.amazonses.com"
+        ],
+        "subject": "Prueba simulador SES: rebote",
+        "blocks": [
+          {
+            "type": "heading",
+            "fields": {
+              "title": "Prueba de rebote"
+            }
+          },
+          {
+            "type": "text",
+            "fields": {
+              "text": "Correo al simulador de SES (bounce@simulator.amazonses.com)."
+            }
+          }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = res.getBody().data || {};
+        if (d.email_id) bru.setVar("email_id", d.email_id);
+        console.log("email_id =", d.email_id, "status =", d.status);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Simulador de SES: rebota. En 10-30 s el detalle (request 5) trae el evento bounced y la dirección aparece en el request 24. No afecta tu tasa de rebotes."

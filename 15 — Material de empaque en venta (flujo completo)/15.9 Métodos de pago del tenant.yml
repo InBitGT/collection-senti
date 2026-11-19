@@ -1,0 +1,26 @@
+info:
+  name: "15.9 Métodos de pago del tenant"
+  type: http
+  seq: 10
+
+http:
+  method: GET
+  url: "{{url-payment-client}}payment-client-service/api/payment-method-config?tenant_id={{tenant_id}}"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const list = res.getBody().data || [];
+        const pm = list.find(m => m.enabled) || list[0];
+        if (pm) bru.setVar("payment_method_id", pm.id);
+        console.log("payment_method_id:", pm && pm.id, pm && pm.method);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Guarda el primer método habilitado en payment_method_id."

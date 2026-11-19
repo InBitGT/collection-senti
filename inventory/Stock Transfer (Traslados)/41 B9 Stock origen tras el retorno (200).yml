@@ -1,0 +1,30 @@
+info:
+  name: 41 B9 Stock origen tras el retorno (200)
+  type: http
+  seq: 41
+
+http:
+  method: GET
+  url: "{{url-inventory}}inventory-service/api/inventory-stock?warehouse_id={{origin_warehouse_id}}&product_id={{product_id}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  auth: inherit
+
+runtime:
+  variables:
+    - name: origin_warehouse_id
+      value: "9"
+    - name: product_id
+      value: "818"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Comparado con antes del despacho de B: -10 al despachar y +2 al recibir el retorno = -8 neto."

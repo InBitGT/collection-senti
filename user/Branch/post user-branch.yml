@@ -1,0 +1,36 @@
+info:
+  name: post user-branch
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{url-user}}user-service/api/user-branch"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  body:
+    type: json
+    data: |-
+      {
+        "user_id": {{user_id}},
+        "branch_id": {{branch_id}}
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: user_id
+      value: "22"
+    - name: branch_id
+      value: "13"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: Liga un usuario a una sucursal. Cambia user_id (tu usuario) y branch_id (data.id de 'post branch') en Vars. Esperado 201. Después vuelve a hacer login para que la sesión traiga la sucursal nueva. No valida que usuario y sucursal sean del mismo tenant ni evita duplicados.

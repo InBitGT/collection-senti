@@ -1,0 +1,58 @@
+info:
+  name: 28 A1 Crear traslado de 3 (201)
+  type: http
+  seq: 28
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/stock-transfer"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "origin_warehouse_id": {{origin_warehouse_id}},
+        "destination_warehouse_id": {{destination_warehouse_id}},
+        "user_id": {{user_id}},
+        "notes": "Prueba de recepción",
+        "items": [
+          { "product_id": {{product_id}}, "quantity": 3 }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: tenant_id
+      value: "8"
+    - name: origin_warehouse_id
+      value: "9"
+    - name: destination_warehouse_id
+      value: "37"
+    - name: user_id
+      value: "22"
+    - name: product_id
+      value: "818"
+  scripts:
+    - type: after-response
+      code: |-
+        const body = res.getBody();
+        if (body && body.data && body.data.id) {
+          bru.setVar("a_transfer_id", body.data.id);
+          bru.setVar("a_item_id", body.data.items[0].id);
+          console.log("a_transfer_id =", body.data.id, body.data.number, "item", body.data.items[0].id);
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Escenario A: recepción completa. Guarda a_transfer_id y a_item_id."

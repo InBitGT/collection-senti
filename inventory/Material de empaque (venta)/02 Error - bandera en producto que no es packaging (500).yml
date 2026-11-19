@@ -1,0 +1,48 @@
+info:
+  name: 02 Error - bandera en producto que no es packaging (500)
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/product"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "category_id": {{category_id}},
+        "name": "Producto que no es empaque",
+        "sku": "NO-EMP-{{sfx}}",
+        "type": "finished_product",
+        "unit_of_measure_id": {{unit_of_measure_id}},
+        "availability_status": "available",
+        "available_at_checkout": true
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: tenant_id
+      value: "8"
+    - name: category_id
+      value: "56"
+    - name: unit_of_measure_id
+      value: "21"
+  scripts:
+    - type: before-request
+      code: |-
+        bru.setVar("sfx", Date.now().toString().slice(-6));
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Responde 500 (el create actual devuelve 500 en todas sus validaciones): available_at_checkout solo aplica a productos type 'packaging'. No crea nada."

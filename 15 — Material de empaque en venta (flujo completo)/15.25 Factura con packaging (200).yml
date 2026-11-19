@@ -1,0 +1,17 @@
+info:
+  name: "15.25 Factura con packaging (200)"
+  type: http
+  seq: 26
+
+http:
+  method: GET
+  url: "{{url-payment-client}}payment-client-service/api/fiscal-document/{{fiscal_document_id}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Factura de 15.14: items y debajo packaging. subtotal y total ya incluyen el empaque."

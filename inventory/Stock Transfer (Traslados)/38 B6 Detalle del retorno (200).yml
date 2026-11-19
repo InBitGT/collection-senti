@@ -1,0 +1,33 @@
+info:
+  name: 38 B6 Detalle del retorno (200)
+  type: http
+  seq: 38
+
+http:
+  method: GET
+  url: "{{url-inventory}}inventory-service/api/stock-transfer/{{return_transfer_id}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const body = res.getBody();
+        if (body && body.data && body.data.items && body.data.items.length) {
+          bru.setVar("return_item_id", body.data.items[0].id);
+          console.log("return_item_id =", body.data.items[0].id);
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "transfer_type return, status in_transit, origen = bodega 37 y destino = bodega 9, parent_transfer = traslado B, item con qty_sent 2. Guarda return_item_id."

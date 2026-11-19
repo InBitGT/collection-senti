@@ -1,0 +1,21 @@
+info:
+  name: "25 - Desbloquear direccion"
+  type: http
+  seq: 25
+
+http:
+  method: DELETE
+  url: "{{url-email}}email-service/api/email-suppression/bounce@simulator.amazonses.com"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Quita la dirección de la lista (ej. cuando el cliente arregló su buzón). 404 si no estaba bloqueada. Después el 23 ya no da 400."

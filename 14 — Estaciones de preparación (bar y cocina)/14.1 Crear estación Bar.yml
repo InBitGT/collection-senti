@@ -1,0 +1,34 @@
+info:
+  name: "14.1 Crear estación Bar"
+  type: http
+  seq: 22
+
+http:
+  method: POST
+  url: "{{url-payment-client}}payment-client-service/api/prep-station"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "name": "Bar",
+        "code": "bar"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setVar("bar_station_id", res.getBody().data.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "201. Si ya existe 'bar' en el tenant da error de índice único (correcto: único por tenant). En ese caso 14.0 ya guardó su ID."

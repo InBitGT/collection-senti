@@ -1,0 +1,36 @@
+info:
+  name: "11. post — crear estación con categorías y productos de una vez"
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{url-payment-client}}payment-client-service/api/prep-station/full"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "name": "Heladería",
+        "code": "heladeria-{{sfx}}",
+        "category_ids": [ {{cat_helados_id}} ],
+        "product_ids": [ {{comida_product_id}} ]
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setVar("station_full2_id", res.getBody().data.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "PASO 11. Crea la estación y en la misma transacción le asigna la categoría Helados (paso 10) y la excepción de la Hamburguesa (14.0f). Response con categories y products con nombres. 400 sin crear nada si alguno ya está en otra estación."

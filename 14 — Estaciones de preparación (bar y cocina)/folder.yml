@@ -1,0 +1,11 @@
+info:
+  name: 14 — Estaciones de preparación (bar y cocina)
+  type: folder
+  seq: 18
+
+request:
+  auth: inherit
+
+docs:
+  content: "Flujo completo de arriba hacia abajo. 14.0 variables (edita su script). 14.0a–14.0c categorías. 14.0c1–14.0c9 insumos y modificador Extra queso. 14.0d–14.0g productos con receta (POST /product/full: precio, receta, variantes, modificadores). 14.0h stock de insumos. 14.0i–14.0j pago y caja. 14.1–14.2 estaciones. Conecta WS-A/B/C. 14.3 → 14.20 pruebas."
+  type: text/markdown

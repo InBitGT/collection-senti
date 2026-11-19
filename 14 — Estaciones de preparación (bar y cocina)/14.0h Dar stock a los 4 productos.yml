@@ -1,0 +1,77 @@
+info:
+  name: 14.0h Dar stock a los insumos y al Extra queso
+  type: http
+  seq: 19
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/stock-entry"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "warehouse_id": {{warehouse_id}},
+        "supplier_id": {{supplier_id}},
+        "user_id": {{user_id}},
+        "document_number": "EST-{{sfx}}",
+        "document_date": "2026-10-11",
+        "entry_status": "completed",
+        "notes": "Insumos para prueba de estaciones",
+        "items": [
+          {
+            "product_id": {{limon_id}},
+            "quantity": 100,
+            "unit": "Unidad",
+            "unit_cost": 0.50
+          },
+          {
+            "product_id": {{azucar_id}},
+            "quantity": 100,
+            "unit": "Unidad",
+            "unit_cost": 0.25
+          },
+          {
+            "product_id": {{cafe_molido_id}},
+            "quantity": 100,
+            "unit": "Unidad",
+            "unit_cost": 2.00
+          },
+          {
+            "product_id": {{pan_id}},
+            "quantity": 100,
+            "unit": "Unidad",
+            "unit_cost": 3.00
+          },
+          {
+            "product_id": {{carne_id}},
+            "quantity": 100,
+            "unit": "Unidad",
+            "unit_cost": 12.00
+          },
+          {
+            "product_id": {{papa_id}},
+            "quantity": 100,
+            "unit": "Unidad",
+            "unit_cost": 1.00
+          },
+          {
+            "product_id": {{queso_product_id}},
+            "quantity": 100,
+            "unit": "Unidad",
+            "unit_cost": 2.50
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Stock a TODOS los ingredientes (Limón, Azúcar, Café molido, Pan, Carne, Papa) y al Extra queso. Solo los insumos y el modificador llevan stock. Los productos con receta NO: su stock son sus ingredientes."

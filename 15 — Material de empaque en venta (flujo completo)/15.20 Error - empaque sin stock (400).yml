@@ -1,0 +1,58 @@
+info:
+  name: 15.20 Error - empaque sin stock (400)
+  type: http
+  seq: 21
+
+http:
+  method: POST
+  url: "{{url-payment-client}}payment-client-service/api/order/pos"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "branch_id": {{branch_id}},
+        "warehouse_id": {{warehouse_id}},
+        "user_id": {{user_id}},
+        "cash_register_session_id": {{cash_register_session_id}},
+        "channel": "pos",
+        "tax": 0,
+        "items": [
+          {
+            "product_id": {{venta_product_id}},
+            "product_name": "Pastel",
+            "quantity": 1,
+            "unit_price": 35.00
+          }
+        ],
+        "packaging": [
+          {
+            "product_id": {{bolsa_precio_id}},
+            "unit_price": 1.00,
+            "quantity": 999
+          }
+        ],
+        "payments": [
+          {
+            "payment_method_id": {{payment_method_id}},
+            "amount": 1033.00,
+            "amount_received": 100.00
+          }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: payment_method_id
+      value: "1"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Pide 999 Bolsas con precio: stock insuficiente del empaque 'Bolsa con precio'. No crea la orden."

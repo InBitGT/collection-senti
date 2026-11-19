@@ -1,0 +1,32 @@
+info:
+  name: "10 - Error - sin subject (400)"
+  type: http
+  seq: 10
+
+http:
+  method: POST
+  url: "{{url-email}}email-service/api/email/send"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 8,
+        "source_action": "prueba_error",
+        "to": ["inbitgt@gmail.com"],
+        "body_text": "x"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: ""

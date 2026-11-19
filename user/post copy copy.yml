@@ -1,11 +1,11 @@
 info:
   name: post copy copy
   type: http
-  seq: 5
+  seq: 4
 
 http:
   method: POST
-  url: "{{url-nginx-prod}}user-service/api/user"
+  url: "{{url-user}}user-service/api/user"
   headers:
     - name: Authorization
       value: Bearer {{access_token}}
@@ -13,15 +13,15 @@ http:
     type: json
     data: |-
       {
-        "tenant_id": 4,
-        "username": "YULY",
-        "email": "eduardodelcidve@gmail.com",
-        "password": "LibVent123$",
-        "phone": "43658228",
-        "first_name": "YULIANA",
-        "last_name": "LOPEZ",
+        "tenant_id": 8,
+        "username": "Usuario SUC 2",
+        "email": "usuariosuc2@gmail.com",
+        "password": "Test123",
+        "phone": "22445566",
+        "first_name": "Sucursal",
+        "last_name": "Dos",
         "address_id": 8,
-        "role_id": 2
+        "role_id": 1
       }
   auth: inherit
 
@@ -30,4 +30,3 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
-  forwardAuthorizationHeader: true

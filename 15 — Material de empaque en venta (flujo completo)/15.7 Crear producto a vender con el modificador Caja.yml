@@ -1,0 +1,45 @@
+info:
+  name: "15.7 Crear producto a vender con el modificador Caja"
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/product/full"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "category_id": {{cat_productos_id}},
+        "name": "Pastel {{sfx}}",
+        "sku": "PAST-{{sfx}}",
+        "type": "finished_product",
+        "unit_of_measure_id": {{unit_of_measure_id}},
+        "availability_status": "available",
+        "price": {
+          "amount": 35.00,
+          "currency": "GTQ"
+        },
+        "product_modifier_ids": [{{caja_modificador_pm_id}}]
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = res.getBody().data || {};
+        bru.setVar("venta_product_id", d.product_id);
+        console.log("venta_product_id =", d.product_id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Producto simple con precio 35 y el modificador Caja asignado (para probar el flujo actual y el mezclado)."

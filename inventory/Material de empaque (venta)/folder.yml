@@ -1,0 +1,11 @@
+info:
+  name: Material de empaque (venta)
+  type: folder
+  seq: 31
+
+request:
+  auth: inherit
+
+docs:
+  content: "Empaques que se ofrecen aparte en la pantalla de venta (available_at_checkout). Solo POST /product acepta la bandera; el resto queda en false. Cambia los IDs en las Vars de cada request."
+  type: text/markdown

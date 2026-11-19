@@ -1,0 +1,51 @@
+info:
+  name: 04 Crear con Idempotency-Key (201 y luego 200)
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/stock-transfer"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+    - name: Idempotency-Key
+      value: "{{idempotency_key}}"
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "origin_warehouse_id": {{origin_warehouse_id}},
+        "destination_warehouse_id": {{destination_warehouse_id}},
+        "user_id": {{user_id}},
+        "notes": "Prueba de traslado",
+        "items": [
+          { "product_id": {{product_id}}, "quantity": 1 }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: tenant_id
+      value: "8"
+    - name: origin_warehouse_id
+      value: "9"
+    - name: destination_warehouse_id
+      value: "37"
+    - name: user_id
+      value: "22"
+    - name: product_id
+      value: "818"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Envíalo DOS veces: la primera crea (201), la segunda devuelve el mismo traslado (200, mismo id). Para repetir la prueba vuelve a correr el 00."

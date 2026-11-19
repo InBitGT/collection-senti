@@ -1,0 +1,38 @@
+info:
+  name: 00 Variables de prueba
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{url-inventory}}inventory-service/api/stock-transfer?tenant_id={{tenant_id}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  params:
+    - name: tenant_id
+      value: "{{tenant_id}}"
+      type: query
+  auth: inherit
+
+runtime:
+  variables:
+    - name: tenant_id
+      value: "8"
+  scripts:
+    - type: before-request
+      code: |-
+        // Genera una Idempotency-Key nueva para volver a probar el request 04.
+        // Los IDs (tenant, bodegas, productos) están en la pestaña Vars de cada request.
+        bru.setVar("idempotency_key", "prueba-" + Date.now());
+        console.log("idempotency_key =", bru.getVar("idempotency_key"));
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Genera una Idempotency-Key nueva para repetir la prueba del 04. Los IDs ya no se definen aquí: están en la pestaña Vars de cada request."

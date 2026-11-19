@@ -1,0 +1,21 @@
+info:
+  name: "7b. getall — estaciones con categorías y productos"
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{url-payment-client}}payment-client-service/api/prep-station/full?tenant_id={{tenant_id}}"
+  params:
+    - name: tenant_id
+      value: "{{tenant_id}}"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Todas las estaciones del tenant con sus categories y products."

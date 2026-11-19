@@ -1,0 +1,31 @@
+info:
+  name: 13.3 Iniciar preparación (pending → preparing)
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{url-payment-client}}payment-client-service/api/kitchen-ticket/{{kitchen_ticket_id}}/status"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "ticket_status": "preparing"
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: kitchen_ticket_id
+      value: "13"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: Esperado 200 y evento 'kitchen_ticket_updated' con started_at.

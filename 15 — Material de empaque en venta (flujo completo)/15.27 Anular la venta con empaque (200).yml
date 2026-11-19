@@ -1,0 +1,27 @@
+info:
+  name: "15.27 Anular la venta con empaque (200)"
+  type: http
+  seq: 28
+
+http:
+  method: POST
+  url: "{{url-payment-client}}payment-client-service/api/order/{{order_id}}/reverse"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "reversed_by": {{user_id}},
+        "reason": "prueba de anulación con empaque"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Anula 15.14: la orden queda cancelled y regresan las 2 Bolsas con precio al inventario."

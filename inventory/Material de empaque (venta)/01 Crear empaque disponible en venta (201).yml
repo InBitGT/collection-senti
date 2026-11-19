@@ -1,0 +1,65 @@
+info:
+  name: 01 Crear empaque disponible en venta (201)
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/product"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "category_id": {{category_id}},
+        "name": "Bolsa de papel",
+        "description": "Bolsa de papel para llevar",
+        "sku": "BOLSA-PAPEL-{{sfx}}",
+        "type": "packaging",
+        "unit_of_measure_id": {{unit_of_measure_id}},
+        "average_cost": 0.5,
+        "availability_status": "available",
+        "is_modifier": true,
+        "modifier_name": "Bolsa de papel",
+        "modifier_quantity": 1,
+        "modifier_min_selection": 0,
+        "modifier_max_selection": 1,
+        "modifier_price_adjustment": 1.5,
+        "modifier_is_default": false,
+        "modifier_type": "packing",
+        "available_at_checkout": true
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: tenant_id
+      value: "8"
+    - name: category_id
+      value: "56"
+    - name: unit_of_measure_id
+      value: "21"
+  scripts:
+    - type: before-request
+      code: |-
+        bru.setVar("sfx", Date.now().toString().slice(-6));
+    - type: after-response
+      code: |-
+        const body = res.getBody();
+        if (body && body.data && body.data.product_id) {
+          bru.setVar("packaging_product_id", body.data.product_id);
+          console.log("packaging_product_id =", body.data.product_id);
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Mismo create de SCRUM-22 con available_at_checkout: true. Guarda packaging_product_id. Para que tenga stock, dale ingreso de inventario."

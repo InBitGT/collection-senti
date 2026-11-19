@@ -1,0 +1,47 @@
+info:
+  name: "4 - Idempotencia (correr 2 veces)"
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{url-email}}email-service/api/email/send"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 8,
+        "tenant_name": "Tenant de pruebas",
+        "user_id": 1,
+        "username": "gera",
+        "first_name": "Gera",
+        "last_name": "Samayoa",
+        "source_action": "prueba_idempotencia",
+        "to": ["inbitgt@gmail.com"],
+        "subject": "Prueba idempotencia",
+        "body_text": "Este correo solo debe llegar una vez.",
+        "idempotency_key": "prueba-idempotencia-001"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = res.getBody().data || {};
+        if (d.email_id) bru.setVar("email_id", d.email_id);
+        console.log("email_id =", d.email_id, "status =", d.status, "duplicated =", d.duplicated);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Los nombres (tenant_name, username, first_name, last_name) son opcionales y se guardan como foto para el historial. La 1.a vez crea el correo (duplicated false). La 2.a devuelve el mismo email_id con duplicated true y no envía otro. Para volver a probar, cambia idempotency_key."

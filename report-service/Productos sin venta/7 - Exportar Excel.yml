@@ -1,0 +1,26 @@
+info:
+  name: Exportar Excel
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{url-report}}report-service/api/report/products-without-sales/export?tenant_id=8&days=30"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+  params:
+    - name: tenant_id
+      value: "8"
+      type: query
+    - name: days
+      value: "30"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

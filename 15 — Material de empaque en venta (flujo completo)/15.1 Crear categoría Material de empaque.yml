@@ -1,0 +1,36 @@
+info:
+  name: "15.1 Crear categoría Material de empaque"
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/category"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "name": "Empaque {{sfx}}",
+        "description": "Material de empaque",
+        "parent_id": null,
+        "sort_order": 9
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setVar("cat_empaque_id", res.getBody().data.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Categoría para los empaques de la prueba."

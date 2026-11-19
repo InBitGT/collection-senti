@@ -1,0 +1,36 @@
+info:
+  name: "14.0c Crear categoría Comida"
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/category"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "name": "Comida {{sfx}}",
+        "description": "Platos de cocina",
+        "parent_id": null,
+        "sort_order": 3
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setVar("cat_comida_id", res.getBody().data.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Se asignará a la estación Cocina."

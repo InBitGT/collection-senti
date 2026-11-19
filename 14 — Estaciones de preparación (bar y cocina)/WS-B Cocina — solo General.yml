@@ -1,0 +1,12 @@
+info:
+  name: "WS-B Cocina — solo General (0)"
+  type: websocket
+  seq: 25
+
+websocket:
+  url: "ws://localhost:8089/payment-client-service/api/ws/kitchen?branch_id={{branch_id}}&prep_station_ids=0"
+  auth: inherit
+
+settings:
+  timeout: 0
+  keepAliveInterval: 0
