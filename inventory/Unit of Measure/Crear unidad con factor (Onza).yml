@@ -1,0 +1,40 @@
+info:
+  name: Crear unidad con factor (Onza)
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/unit-of-measure"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 8,
+        "name": "Onza",
+        "code": "OZ",
+        "uom_type": "weight",
+        "factor_to_base": 28.3495
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = res.getBody().data || {};
+        if (d.id) bru.setVar("uom_id", d.id);
+        console.log("uom_id =", d.id, "factor_to_base =", d.factor_to_base);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "factor_to_base = cuánto vale 1 de esta unidad en la base de su tipo (weight → gramo, volume → ml, length → cm, unit → unidad). Opcional; si viene debe ser > 0. Guarda uom_id para los demás requests."

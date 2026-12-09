@@ -1,0 +1,59 @@
+info:
+  name: Ingreso con unidad de compra (uom_id)
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/stock-entry"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 8,
+        "warehouse_id": 9,
+        "supplier_id": 9,
+        "user_id": 22,
+        "document_number": "PRUEBA-UOM-001",
+        "document_date": "2026-11-29",
+        "entry_status": "completed",
+        "notes": "Prueba de ingreso en unidad de compra",
+        "items": [
+          {
+            "product_id": {{product_id}},
+            "quantity": 2,
+            "unit": "Caja",
+            "uom_id": {{purchase_uom_id}},
+            "unit_cost": 120,
+            "subtotal": 240
+          }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: product_id
+      value: "1519"
+    - name: purchase_uom_id
+      value: "24"
+  scripts:
+    - type: after-response
+      code: |-
+        const d = res.getBody().data || {};
+        if (d.id) bru.setVar("stock_entry_id", d.id);
+        console.log("stock_entry_id =", d.id, "total =", d.total);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "uom_id = unidad en que se compró. El producto necesita conversión de esa unidad a su unidad de inventario (del producto, general o por factor_to_base). Ej.: con '1 Caja = 24 Unidad' entran 48 unidades a Q5 c/u; el subtotal sigue siendo Q240. Sin uom_id funciona igual que antes. Guarda stock_entry_id."

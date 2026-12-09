@@ -1,0 +1,11 @@
+info:
+  name: "16 — Unidades de medida (flujo completo)"
+  type: folder
+  seq: 20
+
+request:
+  auth: inherit
+
+docs:
+  content: "Prueba de punta a punta de unidades de medida (SCRUM-214, rama uom-stock-notifications): inventory, payment-client, menu y report.\n\nOrden: 16.0 variables (EDITA su script) → 16.1-16.2 preparación → 16.3-16.10 productos (por libra, por unidad, peso variable, receta en gramos) → 16.11-16.13 ingreso en unidades de compra → 16.14-16.15 POS y caja → 16.16-16.23 ventas y errores → 16.24-16.26 stock, detalle y comprobante → 16.27-16.31 reportes → 16.32-16.33 anulación.\n\nCorre todo en orden: cada request guarda en variables los IDs que usan los siguientes. Cada corrida crea productos nuevos con sufijo (sfx) para no chocar con datos anteriores. Lo esperado de cada paso está en su pestaña Docs; los GET del POS imprimen el resumen en la consola."
+  type: text/markdown

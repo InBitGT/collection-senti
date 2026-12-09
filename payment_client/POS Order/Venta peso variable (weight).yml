@@ -1,0 +1,67 @@
+info:
+  name: Venta peso variable (weight)
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{url-payment-client}}payment-client-service/api/order/pos"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  body:
+    type: json
+    data: |-
+      {
+        "branch_id": {{branch_id}},
+        "warehouse_id": {{warehouse_id}},
+        "user_id": {{user_id}},
+        "cash_register_session_id": {{cash_register_session_id}},
+        "channel": "pos",
+        "tax": 0,
+        "items": [
+          {
+            "product_id": 1519,
+            "product_name": "Pastel 674731",
+            "quantity": 1,
+            "weight": 3.25,
+            "unit_price": 113.75
+          }
+        ],
+        "payments": [
+          { "payment_method_id": {{payment_method_id}}, "amount": 113.75, "amount_received": 120 }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: branch_id
+      value: "7"
+    - name: warehouse_id
+      value: "9"
+    - name: user_id
+      value: "22"
+    - name: cash_register_session_id
+      value: "44"
+    - name: payment_method_id
+      value: "1"
+  scripts:
+    - type: after-response
+      code: |-
+        const body = res.getBody();
+        if (body && body.data && body.data.id) {
+          bru.setVar("order_id", body.data.id);
+          console.log("order_id =", body.data.id);
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Antes corre inventory / Venta por unidad / 1 (sells_by_weight true en 1519). Peso variable: 1 pieza que pesó 3.25 lb; el front calcula el precio con base_price como precio por libra (3.25 lb x Q35 (base_price de 1519) = Q113.75) y lo manda en unit_price. weight siempre en libras. Esperado: quantity 1, weight 3.25, subtotal 113.75 y stock baja 1 (la pieza)."

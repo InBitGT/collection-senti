@@ -1,0 +1,60 @@
+info:
+  name: "16.19 Venta Pollo con peso (201)"
+  type: http
+  seq: 20
+
+http:
+  method: POST
+  url: "{{url-payment-client}}payment-client-service/api/order/pos"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "branch_id": {{branch_id}},
+        "warehouse_id": {{warehouse_id}},
+        "user_id": {{user_id}},
+        "cash_register_session_id": {{cash_register_session_id}},
+        "channel": "pos",
+        "tax": 0,
+        "items": [
+          {
+            "product_id": {{pollo_id}},
+            "product_name": "Pollo entero {{sfx}}",
+            "quantity": 1,
+            "weight": 3.4,
+            "unit_price": 68
+          }
+        ],
+        "payments": [
+          {
+            "payment_method_id": {{payment_method_id}},
+            "amount": 68,
+            "amount_received": 70
+          }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = (res.getBody() || {}).data || {};
+        if (d.id) {
+          bru.setVar("order_pollo_id", d.id);
+          const fd = (d.fiscal_documents || [])[0];
+          if (fd) bru.setVar("fiscal_pollo_id", fd.id);
+          (d.items || []).forEach(i => console.log(i.product_name, "| quantity:", i.quantity, "| uom_id:", i.uom_id,
+            "| base_quantity:", i.base_quantity, "| weight:", i.weight, "| unit_cost_snapshot:", i.unit_cost_snapshot, "| subtotal:", i.subtotal));
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Peso variable: 1 pieza que pesó 3.4 lb. unit_price = Q20/lb × 3.4 = Q68 (lo calcula el front). Esperado: quantity 1, weight 3.4, base_quantity 1, unit_cost_snapshot 35. Stock 10 → 9 piezas."

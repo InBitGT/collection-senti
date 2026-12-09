@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{url-report}}report-service/api/report/sales-detail?tenant_id=8&date_from=2026-10-01&date_to=2026-10-30"
+  url: "{{url-nginx}}report-service/api/report/sales-detail?tenant_id=8&date_from=2026-10-01&date_to=2026-10-30"
   headers:
     - name: Authorization
       value: Bearer {{access_token}}

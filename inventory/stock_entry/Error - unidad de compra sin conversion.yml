@@ -1,0 +1,48 @@
+info:
+  name: Error - unidad de compra sin conversión
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/stock-entry"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 8,
+        "warehouse_id": 9,
+        "supplier_id": 9,
+        "user_id": 22,
+        "document_number": "PRUEBA-UOM-ERR",
+        "document_date": "2026-11-29",
+        "entry_status": "completed",
+        "items": [
+          {
+            "product_id": {{product_id}},
+            "quantity": 1,
+            "unit": "Resma",
+            "uom_id": 33,
+            "unit_cost": 10
+          }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: product_id
+      value: "1519"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Resma (33) no tiene conversión a la unidad del producto: responde error 'no hay conversión de la unidad de compra a la unidad de inventario de ...' y no guarda nada (ni ingreso, ni stock, ni movimiento). Hoy el handler responde 500 para los errores del servicio, igual que 'producto no encontrado'."

@@ -1,0 +1,60 @@
+info:
+  name: "16.17 Venta Frijol 8 onzas - otra unidad (201)"
+  type: http
+  seq: 18
+
+http:
+  method: POST
+  url: "{{url-payment-client}}payment-client-service/api/order/pos"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "branch_id": {{branch_id}},
+        "warehouse_id": {{warehouse_id}},
+        "user_id": {{user_id}},
+        "cash_register_session_id": {{cash_register_session_id}},
+        "channel": "pos",
+        "tax": 0,
+        "items": [
+          {
+            "product_id": {{frijol_id}},
+            "product_name": "Frijol {{sfx}}",
+            "quantity": 8,
+            "uom_id": {{uom_onza}},
+            "unit_price": 0.5
+          }
+        ],
+        "payments": [
+          {
+            "payment_method_id": {{payment_method_id}},
+            "amount": 4,
+            "amount_received": 5
+          }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = (res.getBody() || {}).data || {};
+        if (d.id) {
+          bru.setVar("order_frijol_oz_id", d.id);
+          const fd = (d.fiscal_documents || [])[0];
+          if (fd) bru.setVar("fiscal_frijol_oz_id", fd.id);
+          (d.items || []).forEach(i => console.log(i.product_name, "| quantity:", i.quantity, "| uom_id:", i.uom_id,
+            "| base_quantity:", i.base_quantity, "| weight:", i.weight, "| unit_cost_snapshot:", i.unit_cost_snapshot, "| subtotal:", i.subtotal));
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Se vende en Onza (uom_id). El front calcula el precio: Q8 × 0.0625 = Q0.50 por onza × 8 = Q4. Inventory convierte: 8 oz = 0.5 lb. Esperado: quantity 8, uom_id Onza, base_quantity 0.5. Stock 147.5 → 147. Ojo: unit_cost_snapshot se guarda con 2 decimales (0.38 en vez de 0.375); pendiente de precisión ya identificado."

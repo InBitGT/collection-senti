@@ -1,0 +1,46 @@
+info:
+  name: "16.21 Error - decimales en producto por unidad"
+  type: http
+  seq: 22
+
+http:
+  method: POST
+  url: "{{url-payment-client}}payment-client-service/api/order/pos"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "branch_id": {{branch_id}},
+        "warehouse_id": {{warehouse_id}},
+        "user_id": {{user_id}},
+        "cash_register_session_id": {{cash_register_session_id}},
+        "channel": "pos",
+        "tax": 0,
+        "items": [
+          {
+            "product_id": {{lapiz_id}},
+            "product_name": "Lápiz {{sfx}}",
+            "quantity": 1.5,
+            "unit_price": 2
+          }
+        ],
+        "payments": [
+          {
+            "payment_method_id": {{payment_method_id}},
+            "amount": 3,
+            "amount_received": 3
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Lápiz no se vende fraccionado. Esperado: 400 \"'Lápiz …' no se vende fraccionado: la cantidad debe ser entera\". No se crea orden ni baja stock."

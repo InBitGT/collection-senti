@@ -1,0 +1,46 @@
+info:
+  name: "16.9 Error - receta con unidad sin conversión"
+  type: http
+  seq: 10
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/product/full"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "category_id": {{cat_id}},
+        "name": "Café error {{sfx}}",
+        "sku": "AME-ERR-{{sfx}}",
+        "type": "finished_product",
+        "unit_of_measure_id": {{uom_unidad}},
+        "availability_status": "available",
+        "price": {
+          "amount": 15,
+          "currency": "GTQ"
+        },
+        "recipe": {
+          "ingredients": [
+            {
+              "ingredient_id": {{cafe_molido_id}},
+              "quantity": 1,
+              "unit_of_measure_id": {{uom_caja}},
+              "waste_factor": 0
+            }
+          ]
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Caja no tiene factor ni conversión con Libra para el café molido. Esperado: error 'no hay conversión de Caja a la unidad de inventario de Café molido…' y no se crea nada."

@@ -1,0 +1,35 @@
+info:
+  name: 4 - GET pos products - venta por unidad
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{url-inventory}}inventory-service/api/pos/products?warehouse_id=9&tenant_id=8&search={{search}}"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+  params:
+    - name: warehouse_id
+      value: "9"
+      type: query
+    - name: tenant_id
+      value: "8"
+      type: query
+    - name: search
+      value: "{{search}}"
+      type: query
+  auth: inherit
+
+runtime:
+  variables:
+    - name: search
+      value: "Pastel"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Cada producto trae allow_fraction (ya resuelto), sells_by_weight y unit_options: unidades del mismo tipo con factor = cuánto es 1 de esa unidad en la unidad del producto. Producto en Unidad: Ciento 100, Medio Ciento 50. Producto en Libra: Gramo 0.0022, Onza 0.0625, Kilo 2.2046. Precio proporcional = precio × factor."

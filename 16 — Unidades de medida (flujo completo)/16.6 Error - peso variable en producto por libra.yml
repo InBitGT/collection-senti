@@ -1,0 +1,26 @@
+info:
+  name: "16.6 Error - peso variable en producto por libra"
+  type: http
+  seq: 7
+
+http:
+  method: PUT
+  url: "{{url-inventory}}inventory-service/api/product/{{frijol_id}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "sells_by_weight": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Peso variable solo aplica si el producto se cuenta por pieza (tipo unit). Frijol está en Libra. Esperado: error 'sells_by_weight requiere que la unidad del producto sea de tipo unit…' (hoy responde 500) y el frijol queda igual."

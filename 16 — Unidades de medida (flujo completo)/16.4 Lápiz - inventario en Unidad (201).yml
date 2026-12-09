@@ -1,0 +1,44 @@
+info:
+  name: "16.4 Lápiz - inventario en Unidad (201)"
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/product/full"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "category_id": {{cat_id}},
+        "name": "Lápiz {{sfx}}",
+        "sku": "LAP-{{sfx}}",
+        "type": "finished_product",
+        "unit_of_measure_id": {{uom_unidad}},
+        "availability_status": "available",
+        "price": {
+          "amount": 2,
+          "currency": "GTQ"
+        }
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = res.getBody().data || {};
+        bru.setVar("lapiz_id", d.product_id);
+        console.log("lapiz_id =", d.product_id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Producto por unidad, Q2 c/u. Sin configurar nada más se puede comprar o vender en Ciento o Medio Ciento (mismo tipo, por factor). No acepta decimales."

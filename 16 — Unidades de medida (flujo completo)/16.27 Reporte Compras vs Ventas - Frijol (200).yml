@@ -1,0 +1,17 @@
+info:
+  name: "16.27 Reporte Compras vs Ventas - Frijol (200)"
+  type: http
+  seq: 28
+
+http:
+  method: GET
+  url: "{{url-report}}report-service/api/report/purchases-vs-sales?tenant_id={{tenant_id}}&date_from={{hoy}}&date_to={{hoy}}&product_id={{frijol_id}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Todo en libras: comprado 150 (las 2 cajas), vendido 3 (2.5 lb + 8 oz = 0.5 lb). Antes de 1c-4 lo vendido daba 10.5 (2.5 + 8)."

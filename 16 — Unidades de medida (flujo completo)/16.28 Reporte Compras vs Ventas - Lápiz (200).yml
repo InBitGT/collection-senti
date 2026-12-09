@@ -1,0 +1,17 @@
+info:
+  name: "16.28 Reporte Compras vs Ventas - Lápiz (200)"
+  type: http
+  seq: 29
+
+http:
+  method: GET
+  url: "{{url-report}}report-service/api/report/purchases-vs-sales?tenant_id={{tenant_id}}&date_from={{hoy}}&date_to={{hoy}}&product_id={{lapiz_id}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Comprado 200, vendido 50 (el Medio Ciento). Antes daba vendido 1."

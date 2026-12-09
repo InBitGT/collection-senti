@@ -1,0 +1,17 @@
+info:
+  name: "16.30 Dashboard con producto - Lápiz (200)"
+  type: http
+  seq: 31
+
+http:
+  method: GET
+  url: "{{url-report}}report-service/api/report/sales-dashboard?tenant_id={{tenant_id}}&date_from={{hoy}}&date_to={{hoy}}&product_id={{lapiz_id}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "KPI sold_qty = 50 (no 1)."

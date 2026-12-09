@@ -1,0 +1,35 @@
+info:
+  name: 3 - Excepción - permitir decimales (allow_fraction)
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{url-inventory}}inventory-service/api/product/{{product_id}}"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "sells_by_weight": false,
+        "allow_fraction": false
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: product_id
+      value: "1519"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "allow_fraction es la excepción por producto: true deja vender con decimales aunque la unidad sea 'unit'; false lo prohíbe aunque sea de peso. Sin el campo (null) es automático: peso, volumen y largo sí; unidad no. Para volver a la prueba normal manda allow_fraction false."

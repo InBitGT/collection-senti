@@ -1,0 +1,17 @@
+info:
+  name: "16.29 Reporte Top por cantidad - hoy (200)"
+  type: http
+  seq: 30
+
+http:
+  method: GET
+  url: "{{url-report}}report-service/api/report/top-products?tenant_id={{tenant_id}}&date_from={{hoy}}&date_to={{hoy}}&metric=quantity"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Cantidades en unidad de inventario: Lápiz 50, Pollo 1, Frijol 3, Café americano 2."

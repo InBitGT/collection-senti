@@ -1,0 +1,43 @@
+info:
+  name: "16.7 Café molido - ingrediente en Libra (201)"
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/product"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "category_id": {{cat_id}},
+        "name": "Café molido {{sfx}}",
+        "sku": "CAF-{{sfx}}",
+        "type": "ingredient",
+        "unit_of_measure_id": {{uom_libra}},
+        "average_cost": 0,
+        "requires_batch": false,
+        "availability_status": "available"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = res.getBody().data || {};
+        const id = d.product_id || d.id;
+        bru.setVar("cafe_molido_id", id);
+        console.log("cafe_molido_id =", id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Ingrediente para la receta. Se cuenta en Libra."

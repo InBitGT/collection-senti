@@ -1,0 +1,7 @@
+info:
+  name: Venta por unidad
+  type: folder
+  seq: 30
+
+request:
+  auth: inherit

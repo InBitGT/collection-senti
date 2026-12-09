@@ -1,0 +1,72 @@
+info:
+  name: Venta con receta (regresión)
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{url-payment-client}}payment-client-service/api/order/pos"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  body:
+    type: json
+    data: |-
+      {
+        "branch_id": {{branch_id}},
+        "warehouse_id": {{warehouse_id}},
+        "user_id": {{user_id}},
+        "cash_register_session_id": {{cash_register_session_id}},
+        "channel": "pos",
+        "tax": 0,
+        "items": [
+          {
+            "product_id": {{recipe_product_id}},
+            "product_name": "Producto con receta",
+            "quantity": 1,
+            "unit_price": 15
+          }
+        ],
+        "payments": [
+          {
+            "payment_method_id": {{payment_method_id}},
+            "amount": 15,
+            "amount_received": 20
+          }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: branch_id
+      value: "7"
+    - name: warehouse_id
+      value: "9"
+    - name: user_id
+      value: "22"
+    - name: cash_register_session_id
+      value: "44"
+    - name: recipe_product_id
+      value: "1509"
+    - name: payment_method_id
+      value: "1"
+  scripts:
+    - type: after-response
+      code: |-
+        const body = res.getBody();
+        if (body && body.data && body.data.id) {
+          bru.setVar("order_id", body.data.id);
+          console.log("order_id =", body.data.id);
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Regresión: un producto con receta (1509 Limonada en dev) debe descontar sus ingredientes igual que antes. Antes de mandarlo anota el stock de los ingredientes (Stock de inventario / bodega 9) y compáralo después; el costo de la orden (unit_cost_snapshot) debe salir igual que en ventas anteriores del mismo producto. Cambia en Vars la sesión de caja abierta y el método de pago."

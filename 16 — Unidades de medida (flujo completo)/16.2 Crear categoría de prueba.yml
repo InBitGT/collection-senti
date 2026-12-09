@@ -1,0 +1,36 @@
+info:
+  name: "16.2 Crear categoría de prueba"
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/category"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "name": "Unidades {{sfx}}",
+        "description": "Prueba de unidades de medida",
+        "parent_id": null,
+        "sort_order": 9
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setVar("cat_id", res.getBody().data.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Categoría para los productos de esta corrida."

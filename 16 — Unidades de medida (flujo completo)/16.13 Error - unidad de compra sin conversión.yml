@@ -1,0 +1,42 @@
+info:
+  name: "16.13 Error - unidad de compra sin conversión"
+  type: http
+  seq: 14
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/stock-entry"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "warehouse_id": {{warehouse_id}},
+        "supplier_id": {{supplier_id}},
+        "user_id": {{user_id}},
+        "document_number": "UOM-ERR-{{sfx}}",
+        "document_date": "{{hoy}}",
+        "entry_status": "completed",
+        "items": [
+          {
+            "product_id": {{frijol_id}},
+            "quantity": 1,
+            "uom_id": {{uom_medio_ciento}},
+            "unit": "Medio Ciento",
+            "unit_cost": 10,
+            "subtotal": 10
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Medio Ciento es de tipo unidad y el frijol está en Libra: no hay forma de convertir. Esperado: error 'no hay conversión de la unidad de compra…' y no entra nada."

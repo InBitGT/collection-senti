@@ -1,11 +1,11 @@
 info:
-  name: "16 - Enviar con bloques y adjunto"
+  name: 16 - Enviar con bloques y adjunto
   type: http
   seq: 16
 
 http:
   method: POST
-  url: "{{url-email}}email-service/api/email/send"
+  url: "{{url-nginx}}email-service/api/email/send"
   headers:
     - name: Authorization
       value: Bearer {{access_token}}
@@ -52,4 +52,4 @@ settings:
   maxRedirects: 5
   forwardAuthorizationHeader: true
 
-docs: "Igual que el 14 pero se envía. body_text se arma solo con los bloques. Los íconos solo se ven en Gmail cuando EMAIL_ASSETS_URL es pública (servidor)."
+docs: Igual que el 14 pero se envía. body_text se arma solo con los bloques. Los íconos solo se ven en Gmail cuando EMAIL_ASSETS_URL es pública (servidor).

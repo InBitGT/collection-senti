@@ -1,0 +1,51 @@
+info:
+  name: 16.0 Variables (editar script) + catálogo de unidades
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{url-inventory}}inventory-service/api/unit-of-measure"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        // ── EDITA ESTOS VALORES con datos reales (dev) ──
+        bru.setVar("tenant_id", 8);
+        bru.setVar("branch_id", 7);
+        bru.setVar("warehouse_id", 9);          // bodega de la sucursal (de aquí sale lo vendido)
+        bru.setVar("user_id", 22);
+        bru.setVar("supplier_id", 9);           // proveedor existente para el ingreso
+        bru.setVar("cash_register_id", 4);      // caja de la sucursal (para 16.15)
+        bru.setVar("payment_method_id", 1);     // efectivo
+        // Si ya tienes una caja abierta, pon su sesión y sáltate 16.15:
+        bru.setVar("cash_register_session_id", 44);
+
+        // ── IDs de unidades (revisa la respuesta de este GET) ──
+        bru.setVar("uom_unidad", 21);
+        bru.setVar("uom_ciento", 24);
+        bru.setVar("uom_medio_ciento", 25);
+        bru.setVar("uom_caja", 22);
+        bru.setVar("uom_libra", 40);
+        bru.setVar("uom_onza", 42);
+        bru.setVar("uom_gramo", 41);
+
+        // Sufijo para no repetir SKU y para buscar solo los productos de esta corrida
+        bru.setVar("sfx", String(Date.now()).slice(-6));
+        // Fecha de hoy en Guatemala, para los reportes
+        bru.setVar("hoy", new Date().toLocaleDateString("en-CA", { timeZone: "America/Guatemala" }));
+    - type: after-response
+      code: |-
+        const list = (res.getBody() || {}).data || [];
+        list.forEach(u => console.log(u.id, u.code, u.name, "| tipo:", u.uom_type, "| factor_to_base:", u.factor_to_base));
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "PRIMERO edita el script Pre Request con IDs reales de tu ambiente (tenant, sucursal, bodega, usuario, proveedor, caja, método de pago y los IDs de las unidades). La respuesta lista las unidades con su tipo y factor_to_base: Libra 453.592, Onza 28.3495, Gramo 1, Kilo 1000 (peso, base gramo); Unidad 1, Ciento 100, Medio Ciento 50 (unidad); Caja sin factor (empaque: solo convierte con conversión del producto)."

@@ -1,0 +1,27 @@
+info:
+  name: "16.1 Resolve - onza a libra por factor (200)"
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/uom-conversion/resolve"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "from_uom_id": {{uom_onza}},
+        "to_uom_id": {{uom_libra}}
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Conversión automática entre unidades del mismo tipo, sin crear nada a mano. Esperado: factor 0.0625 (28.3495 / 453.592), source 'factor', is_specific false."

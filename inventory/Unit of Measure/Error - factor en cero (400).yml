@@ -1,0 +1,32 @@
+info:
+  name: Error - factor en cero (400)
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/unit-of-measure"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 8,
+        "name": "Prueba factor cero",
+        "code": "PRUEBA0",
+        "uom_type": "weight",
+        "factor_to_base": 0
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "factor_to_base debe ser mayor a 0: responde 400 Datos inválidos y no crea la unidad."

@@ -1,0 +1,51 @@
+info:
+  name: "16.3 Frijol - inventario en Libra, se compra por saco (201)"
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/product/full"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "category_id": {{cat_id}},
+        "name": "Frijol {{sfx}}",
+        "sku": "FRI-{{sfx}}",
+        "type": "finished_product",
+        "unit_of_measure_id": {{uom_libra}},
+        "availability_status": "available",
+        "price": {
+          "amount": 8,
+          "currency": "GTQ"
+        },
+        "conversions": [
+          {
+            "from_uom_id": {{uom_caja}},
+            "to_uom_id": {{uom_libra}},
+            "factor": 75
+          }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = res.getBody().data || {};
+        bru.setVar("frijol_id", d.product_id);
+        console.log("frijol_id =", d.product_id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Producto que se cuenta en Libra y se vende con decimales (peso: allow_fraction automático). La conversión del producto dice 1 Caja = 75 lb (es el saco). Precio Q8 por libra. Esperado: 201 y conversions_created 1."

@@ -1,0 +1,34 @@
+info:
+  name: Resolve - libra a onza (por factor)
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/uom-conversion/resolve"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "from_uom_id": 40,
+        "to_uom_id": {{oz_uom_id}}
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: oz_uom_id
+      value: "42"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Esperado: factor 16, source factor. Si existe una conversión manual entre estas unidades, gana la manual (source general o general_inverse)."

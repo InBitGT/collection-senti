@@ -1,0 +1,33 @@
+info:
+  name: 1 - Producto peso variable (sells_by_weight)
+  type: http
+  seq: 1
+
+http:
+  method: PUT
+  url: "{{url-inventory}}inventory-service/api/product/{{product_id}}"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "sells_by_weight": true
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: product_id
+      value: "1519"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Peso variable: se vende por pieza (ej. 1 pollo) y se cobra por lo que pesa. La unidad del producto tiene que ser de tipo 'unit' (1519 está en Unidad). Después revisa en GET pos products: sells_by_weight true y allow_fraction false."

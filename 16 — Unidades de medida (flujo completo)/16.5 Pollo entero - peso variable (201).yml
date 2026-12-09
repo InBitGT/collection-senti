@@ -1,0 +1,45 @@
+info:
+  name: "16.5 Pollo entero - peso variable (201)"
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/product/full"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "category_id": {{cat_id}},
+        "name": "Pollo entero {{sfx}}",
+        "sku": "POL-{{sfx}}",
+        "type": "finished_product",
+        "unit_of_measure_id": {{uom_unidad}},
+        "availability_status": "available",
+        "sells_by_weight": true,
+        "price": {
+          "amount": 20,
+          "currency": "GTQ"
+        }
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = res.getBody().data || {};
+        bru.setVar("pollo_id", d.product_id);
+        console.log("pollo_id =", d.product_id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Se cuenta por pieza (Unidad) y se cobra por lo que pesa: sells_by_weight true. Con peso variable el precio es POR LIBRA (Q20/lb); el POS pide el peso y calcula precio × peso."

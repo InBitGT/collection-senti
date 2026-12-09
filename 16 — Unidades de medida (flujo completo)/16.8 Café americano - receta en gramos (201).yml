@@ -1,0 +1,54 @@
+info:
+  name: "16.8 Café americano - receta en gramos (201)"
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/product/full"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "category_id": {{cat_id}},
+        "name": "Café americano {{sfx}}",
+        "sku": "AME-{{sfx}}",
+        "type": "finished_product",
+        "unit_of_measure_id": {{uom_unidad}},
+        "availability_status": "available",
+        "price": {
+          "amount": 15,
+          "currency": "GTQ"
+        },
+        "recipe": {
+          "ingredients": [
+            {
+              "ingredient_id": {{cafe_molido_id}},
+              "quantity": 10,
+              "unit_of_measure_id": {{uom_gramo}},
+              "waste_factor": 0
+            }
+          ]
+        }
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = res.getBody().data || {};
+        bru.setVar("cafe_id", d.product_id);
+        console.log("cafe_id =", d.product_id, "recipe_id =", d.recipe_id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "La receta usa 10 g de café molido aunque el café se cuente en Libra: unit_of_measure_id = Gramo. Al guardar se valida que Gramo se pueda pasar a Libra (por factor). Al vender descuenta 10 g = 0.022046 lb por café. Esperado: 201, recipe_id e ingredients_created 1."

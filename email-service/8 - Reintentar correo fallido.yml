@@ -1,11 +1,11 @@
 info:
-  name: "8 - Reintentar correo fallido"
+  name: 8 - Reintentar correo fallido
   type: http
   seq: 8
 
 http:
   method: POST
-  url: "{{url-email}}email-service/api/email/{{email_id}}/retry?tenant_id=8"
+  url: "{{url-nginx}}email-service/api/email/{{email_id}}/retry?tenant_id=8"
   headers:
     - name: Authorization
       value: Bearer {{access_token}}
@@ -14,6 +14,11 @@ http:
       value: "8"
       type: query
   auth: inherit
+
+runtime:
+  variables:
+    - name: email_id
+      value: "4"
 
 settings:
   encodeUrl: true

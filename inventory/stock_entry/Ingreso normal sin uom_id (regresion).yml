@@ -1,0 +1,55 @@
+info:
+  name: Ingreso normal sin uom_id (regresión)
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/stock-entry"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": 8,
+        "warehouse_id": 9,
+        "supplier_id": 9,
+        "user_id": 22,
+        "document_number": "PRUEBA-UOM-NORMAL",
+        "document_date": "2026-11-29",
+        "entry_status": "completed",
+        "notes": "Regresión: ingreso sin uom_id",
+        "items": [
+          {
+            "product_id": {{product_id}},
+            "quantity": 10,
+            "unit": "Unidad",
+            "unit_cost": 1.5,
+            "subtotal": 15
+          }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: product_id
+      value: "1519"
+  scripts:
+    - type: after-response
+      code: |-
+        const d = res.getBody().data || {};
+        if (d.id) bru.setVar("stock_entry_id", d.id);
+        console.log("stock_entry_id =", d.id, "total =", d.total);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Sin uom_id debe funcionar igual que antes: entra quantity 10 a unit_cost 1.5, unit 'Unidad' tal como se mandó. En el detalle (Detalle del ingreso) uom_id, purchased_quantity y purchased_unit_cost vienen null. Revisa que el stock suba 10."

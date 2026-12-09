@@ -1,0 +1,67 @@
+info:
+  name: Error - weight en producto que no es por peso
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{url-payment-client}}payment-client-service/api/order/pos"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{access_token}}
+  body:
+    type: json
+    data: |-
+      {
+        "branch_id": {{branch_id}},
+        "warehouse_id": {{warehouse_id}},
+        "user_id": {{user_id}},
+        "cash_register_session_id": {{cash_register_session_id}},
+        "channel": "pos",
+        "tax": 0,
+        "items": [
+          {
+            "product_id": 769,
+            "product_name": "LAPIZ FAST PASTEL",
+            "quantity": 1,
+            "weight": 3.25,
+            "unit_price": 65
+          }
+        ],
+        "payments": [
+          { "payment_method_id": {{payment_method_id}}, "amount": 65, "amount_received": 65 }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: branch_id
+      value: "7"
+    - name: warehouse_id
+      value: "9"
+    - name: user_id
+      value: "22"
+    - name: cash_register_session_id
+      value: "44"
+    - name: payment_method_id
+      value: "1"
+  scripts:
+    - type: after-response
+      code: |-
+        const body = res.getBody();
+        if (body && body.data && body.data.id) {
+          bru.setVar("order_id", body.data.id);
+          console.log("order_id =", body.data.id);
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "769 no es de peso variable y trae weight. Esperado: error 'LAPIZ FAST PASTEL no se vende por peso: no mandes weight' y no se crea la orden."

@@ -1,0 +1,28 @@
+info:
+  name: "16.14 Productos del POS con unidades (200)"
+  type: http
+  seq: 15
+
+http:
+  method: GET
+  url: "{{url-inventory}}inventory-service/api/pos/products?warehouse_id={{warehouse_id}}&tenant_id={{tenant_id}}&search={{sfx}}"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const list = (res.getBody() || {}).data || [];
+        list.forEach(p => console.log(
+          p.product_id, p.name, "| unidad:", p.unit_of_measure_name, "| stock:", p.stock_qty,
+          "| allow_fraction:", p.allow_fraction, "| sells_by_weight:", p.sells_by_weight,
+          "| unit_options:", (p.unit_options || []).map(u => u.name + " x" + u.factor).join(", ")
+        ));
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Lo que recibe la pantalla de venta (ver consola). Frijol: allow_fraction true, unit_options Gramo/Onza/Kilo (factor = cuánto es 1 de esa unidad en libras: Onza 0.0625), stock 150. Lápiz: allow_fraction false, unit_options Medio Ciento 50 y Ciento 100, stock 200. Pollo: sells_by_weight true, allow_fraction false, stock 10. Café americano: tiene receta (su stock son los ingredientes). Precio en otra unidad = final_price × factor."

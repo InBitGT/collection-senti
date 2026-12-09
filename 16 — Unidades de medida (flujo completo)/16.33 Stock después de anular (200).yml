@@ -1,0 +1,28 @@
+info:
+  name: "16.33 Stock después de anular (200)"
+  type: http
+  seq: 34
+
+http:
+  method: GET
+  url: "{{url-inventory}}inventory-service/api/pos/products?warehouse_id={{warehouse_id}}&tenant_id={{tenant_id}}&search={{sfx}}"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const list = (res.getBody() || {}).data || [];
+        list.forEach(p => console.log(
+          p.product_id, p.name, "| unidad:", p.unit_of_measure_name, "| stock:", p.stock_qty,
+          "| allow_fraction:", p.allow_fraction, "| sells_by_weight:", p.sells_by_weight,
+          "| unit_options:", (p.unit_options || []).map(u => u.name + " x" + u.factor).join(", ")
+        ));
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Lápiz vuelve de 150 a 200. Frijol 147 y Pollo 9 sin cambio. Si corres 16.28 otra vez, lo vendido del lápiz baja a 0 (las anuladas no cuentan)."

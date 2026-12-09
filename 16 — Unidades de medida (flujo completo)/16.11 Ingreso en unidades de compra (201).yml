@@ -1,0 +1,73 @@
+info:
+  name: "16.11 Ingreso en unidades de compra (201)"
+  type: http
+  seq: 12
+
+http:
+  method: POST
+  url: "{{url-inventory}}inventory-service/api/stock-entry"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "tenant_id": {{tenant_id}},
+        "warehouse_id": {{warehouse_id}},
+        "supplier_id": {{supplier_id}},
+        "user_id": {{user_id}},
+        "document_number": "UOM-{{sfx}}",
+        "document_date": "{{hoy}}",
+        "entry_status": "completed",
+        "notes": "Flujo 16 - unidades de medida",
+        "items": [
+          {
+            "product_id": {{frijol_id}},
+            "quantity": 2,
+            "uom_id": {{uom_caja}},
+            "unit": "Caja",
+            "unit_cost": 450,
+            "subtotal": 900
+          },
+          {
+            "product_id": {{lapiz_id}},
+            "quantity": 2,
+            "uom_id": {{uom_ciento}},
+            "unit": "Ciento",
+            "unit_cost": 100,
+            "subtotal": 200
+          },
+          {
+            "product_id": {{pollo_id}},
+            "quantity": 10,
+            "unit": "Unidad",
+            "unit_cost": 35,
+            "subtotal": 350
+          },
+          {
+            "product_id": {{cafe_molido_id}},
+            "quantity": 2,
+            "unit": "Libra",
+            "unit_cost": 50,
+            "subtotal": 100
+          }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = (res.getBody() || {}).data || {};
+        if (d.id) bru.setVar("stock_entry_id", d.id);
+        console.log("stock_entry_id =", d.id, "total =", d.total);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Cada ítem se compra en su unidad y entra a inventario convertido: Frijol 2 Cajas (sacos) a Q450 = 150 lb a Q6/lb · Lápiz 2 Cientos a Q100 = 200 unidades a Q1 · Pollo 10 piezas a Q35 (sin uom_id, como antes) · Café molido 2 lb a Q50. Total Q1,550."

@@ -1,0 +1,28 @@
+info:
+  name: Actualizar factor de unidad
+  type: http
+  seq: 7
+
+http:
+  method: PUT
+  url: "{{url-inventory}}inventory-service/api/unit-of-measure/{{uom_id}}"
+  headers:
+    - name: Authorization
+      value: Bearer {{access_token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "factor_to_base": 453.592
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Solo cambia factor_to_base (los demás campos son opcionales). Ejemplo: Libra = 453.592 (gramos)."

@@ -1,0 +1,59 @@
+info:
+  name: "16.16 Venta Frijol 2.5 lb - decimales (201)"
+  type: http
+  seq: 17
+
+http:
+  method: POST
+  url: "{{url-payment-client}}payment-client-service/api/order/pos"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "branch_id": {{branch_id}},
+        "warehouse_id": {{warehouse_id}},
+        "user_id": {{user_id}},
+        "cash_register_session_id": {{cash_register_session_id}},
+        "channel": "pos",
+        "tax": 0,
+        "items": [
+          {
+            "product_id": {{frijol_id}},
+            "product_name": "Frijol {{sfx}}",
+            "quantity": 2.5,
+            "unit_price": 8
+          }
+        ],
+        "payments": [
+          {
+            "payment_method_id": {{payment_method_id}},
+            "amount": 20,
+            "amount_received": 20
+          }
+        ]
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = (res.getBody() || {}).data || {};
+        if (d.id) {
+          bru.setVar("order_frijol_lb_id", d.id);
+          const fd = (d.fiscal_documents || [])[0];
+          if (fd) bru.setVar("fiscal_frijol_lb_id", fd.id);
+          (d.items || []).forEach(i => console.log(i.product_name, "| quantity:", i.quantity, "| uom_id:", i.uom_id,
+            "| base_quantity:", i.base_quantity, "| weight:", i.weight, "| unit_cost_snapshot:", i.unit_cost_snapshot, "| subtotal:", i.subtotal));
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "Unidad de peso = decimales permitidos sin configurar nada. Esperado: quantity 2.5, uom_id null, base_quantity 2.5, subtotal 20, unit_cost_snapshot 6. Stock frijol 150 → 147.5."
